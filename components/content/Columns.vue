@@ -39,16 +39,16 @@ const gapClass = computed(() => `mdc-columns-gap-${props.gap}`)
 <template>
   <div :class="['mdc-columns', gridClass, gapClass]">
     <div class="mdc-col">
-      <ContentSlot :name="count === '2' ? 'left' : 'first'" unwrap="p" />
+      <MDCSlot :name="count === '2' ? 'left' : 'first'" unwrap="p" />
     </div>
     <div class="mdc-col">
-      <ContentSlot :name="count === '2' ? 'right' : 'second'" unwrap="p" />
+      <MDCSlot :name="count === '2' ? 'right' : 'second'" unwrap="p" />
     </div>
     <div v-if="Number(count) >= 3" class="mdc-col">
-      <ContentSlot name="third" unwrap="p" />
+      <MDCSlot name="third" unwrap="p" />
     </div>
     <div v-if="Number(count) >= 4" class="mdc-col">
-      <ContentSlot name="fourth" unwrap="p" />
+      <MDCSlot name="fourth" unwrap="p" />
     </div>
   </div>
 </template>

@@ -35,7 +35,7 @@ const icon = computed(() => iconMap[props.type] || iconMap.info)
     <div class="callout-icon" aria-hidden="true">{{ icon }}</div>
     <div class="callout-content">
       <div v-if="title" class="callout-title">{{ title }}</div>
-      <ContentSlot unwrap="p" />
+      <MDCSlot unwrap="p" />
     </div>
   </div>
 </template>

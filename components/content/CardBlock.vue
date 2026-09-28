@@ -31,7 +31,7 @@ const variantClass = computed(() => {
       <h3 class="mdc-card-title">{{ title }}</h3>
     </div>
     <div class="mdc-card-body">
-      <ContentSlot unwrap="p" />
+      <MDCSlot unwrap="p" />
     </div>
   </div>
 </template>

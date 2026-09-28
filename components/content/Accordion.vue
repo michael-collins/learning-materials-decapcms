@@ -37,7 +37,7 @@ function toggle() {
       </svg>
     </button>
     <div v-show="isOpen" class="mdc-accordion-body">
-      <ContentSlot unwrap="p" />
+      <MDCSlot unwrap="p" />
     </div>
   </div>
 </template>
