@@ -98,7 +98,17 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@100;200;300;400;500;600&display=swap' }
-      ]
+      ],
+      script: [
+        {
+          // Apply the saved theme before first paint so prerendered pages don't
+          // flash light. Mirrors useTheme() (vueuse useColorMode): key
+          // 'vueuse-color-scheme', values auto | light | dark. CMS and embed
+          // pages (e.g. inside Canvas) stay light, as before.
+          innerHTML: `(function(){try{var p=location.pathname;if(/^\\/(embed|cms)(\\/|$)/.test(p)||/[?&]embed=true/.test(location.search))return;var s=localStorage.getItem('vueuse-color-scheme')||'auto',d=s==='dark'||(s==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches),c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d)}catch(e){}})()`,
+          tagPosition: 'head',
+        },
+      ],
     }
   },
 

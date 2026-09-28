@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* `dark:` utilities follow the .dark class that the theme toggle (useTheme)
+   puts on <html>, matching the color tokens below. Tailwind v4's default is
+   prefers-color-scheme, which ignored the toggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Twitter Theme - Light Mode */
   --color-background: oklch(1.0000 0 0);

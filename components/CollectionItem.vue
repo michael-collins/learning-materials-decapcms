@@ -299,30 +299,6 @@ const copyEmbedCode = async () => {
   }
 }
 
-const exportCommonCartridge = async () => {
-  try {
-    // Extract slug from route path
-    const pathParts = route.path.split('/').filter(Boolean)
-    if (pathParts.length < 2) return
-    
-    const slug = pathParts.slice(1).join('/')
-    const response = await fetch(`/api/export-common-cartridge?slug=${slug}`)
-    if (!response.ok) throw new Error('Export failed')
-    
-    const blob = await response.blob()
-    const url = window.URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `${slug}-cartridge.zip`
-    document.body.appendChild(a)
-    a.click()
-    window.URL.revokeObjectURL(url)
-    document.body.removeChild(a)
-  } catch (error) {
-    console.error('Failed to export Common Cartridge:', error)
-  }
-}
-
 const generateCitation = () => {
   const currentYear = new Date().getFullYear()
   // Get current URL including version parameter
@@ -427,24 +403,15 @@ const copyCitation = async () => {
                 :slug="getContentTypeAndSlug.slug"
                 :current-version="undefined"
               />
-              <div class="h-px bg-border" />
-              
+              <div v-if="allowEmbed" class="h-px bg-border" />
+
               <button
                 v-if="allowEmbed"
                 @click.stop="isEmbedModalOpen = true"
-                class="w-full flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors text-left"
+                class="w-full flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted rounded-b-lg transition-colors text-left"
               >
                 <Share2 class="w-4 h-4" />
                 Embed
-              </button>
-              <div v-if="allowEmbed" class="h-px bg-border" />
-              
-              <button
-                @click.stop="exportCommonCartridge"
-                class="w-full flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted rounded-b-lg transition-colors text-left"
-              >
-                <Download class="w-4 h-4" />
-                Export Common Cartridge
               </button>
             </div>
           </div>
@@ -759,7 +726,7 @@ const copyCitation = async () => {
 
 :deep(.prose a:hover) {
   text-decoration: underline;
-  text-decoration-color: hsl(var(--primary) / 0.6);
+  text-decoration-color: color-mix(in oklch, var(--color-primary) 60%, transparent);
   text-underline-offset: 3px;
 }
 
@@ -769,7 +736,7 @@ const copyCitation = async () => {
 :deep(.prose h4 a),
 :deep(.prose h5 a),
 :deep(.prose h6 a) {
-  color: hsl(var(--foreground));
+  color: var(--color-foreground);
   text-decoration: none;
 }
 
