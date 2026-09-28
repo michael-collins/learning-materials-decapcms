@@ -112,6 +112,17 @@ export default defineNuxtConfig({
     }
   },
 
+  // Retired duplicates of the CGI Foundations pathway. Their files stay on
+  // disk (unpublished) for version history; visitors land on the pathway.
+  // prerender: false stops the crawler saving a meta-refresh page that would
+  // shadow the real redirect on Netlify. Embed URLs are left alone so any
+  // existing embeds keep working.
+  routeRules: {
+    '/pathways/fundamentals': { redirect: { to: '/pathways/cgi-foundations', statusCode: 301 }, prerender: false },
+    '/specializations/fundamentals': { redirect: { to: '/pathways/cgi-foundations', statusCode: 301 }, prerender: false },
+    '/specializations/cgi-foundations': { redirect: { to: '/pathways/cgi-foundations', statusCode: 301 }, prerender: false },
+  },
+
   nitro: {
     preset: 'netlify',
     prerender: {

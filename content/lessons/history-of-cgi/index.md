@@ -20,6 +20,7 @@ authorUrl: https://michaelcollins.xyz
 license: 'CC BY 4.0'
 version: '1.0.0'
 versionStatus: 'latest'
+placeholder: true
 ---
 
 An introduction to the history and evolution of computer-generated imagery, exploring how CGI has transformed visual storytelling and design across multiple industries.

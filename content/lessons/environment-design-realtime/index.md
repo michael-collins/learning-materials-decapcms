@@ -21,6 +21,7 @@ authorUrl: https://michaelcollins.xyz
 license: 'CC BY 4.0'
 version: '1.0.0'
 versionStatus: 'latest'
+placeholder: true
 ---
 
 Master environment design for real-time applications, learning to create engaging spaces while maintaining performance constraints.

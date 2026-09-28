@@ -21,6 +21,7 @@ authorUrl: https://michaelcollins.xyz
 license: 'CC BY 4.0'
 version: '1.0.0'
 versionStatus: 'latest'
+placeholder: true
 ---
 
 Learn procedural, node-based compositing workflows that provide flexibility and efficiency in post-production work.

@@ -21,6 +21,7 @@ authorUrl: https://michaelcollins.xyz
 license: 'CC BY 4.0'
 version: '1.0.0'
 versionStatus: 'latest'
+placeholder: true
 ---
 
 Master deformation techniques including shape keys and various deformer types to create organic movement and facial animation.

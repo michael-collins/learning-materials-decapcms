@@ -7,7 +7,6 @@ description: Create compelling animated short films from concept to final render
 difficulty: Intermediate
 estimatedDuration: 24 weeks
 specializations:
-  - cgi-foundations
   - introductory-animation
   - compositing
   - animation-for-film-production
@@ -18,8 +17,8 @@ learningObjectives:
   - Apply professional compositing and finishing techniques
   - Understand animation production pipelines and workflows
 prerequisites:
-  - Basic artistic skills
-  - Fundamental computer literacy
+  - __typename: pathways
+    pathway: cgi-foundations
 tags:
   - Animation
   - Short Film
@@ -32,6 +31,7 @@ version: '1.0.0'
 versionStatus: latest
 author: Michael Collins
 authorUrl: https://michaelcollins.xyz
+placeholder: true
 ---
 
 This pathway is designed for aspiring animators who want to create narrative-driven short films using 3D animation. Students will progress from foundational CGI skills through character animation and compositing, developing the complete skillset needed to produce professional-quality animated shorts.

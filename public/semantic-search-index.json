@@ -23,7 +23,7 @@
       "version": "1.0.1",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/animation-principles",
@@ -49,7 +49,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/ar-vr-development",
@@ -76,7 +76,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/camera-composition",
@@ -101,7 +101,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/character-rigging",
@@ -127,7 +127,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/constraints-animation-controls",
@@ -153,7 +153,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/deformers-shape-keys",
@@ -179,7 +179,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/digital-sculpting",
@@ -205,7 +205,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/dmd100-lesson-1-what-is-design",
@@ -389,7 +389,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/environment-design-realtime",
@@ -415,7 +415,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/exporting-delivery",
@@ -441,7 +441,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/hard-surface-modeling",
@@ -472,7 +472,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/history-of-cgi",
@@ -497,7 +497,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/lighting-principles",
@@ -523,7 +523,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/match-moving-camera-tracking",
@@ -549,7 +549,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/particle-simulation",
@@ -575,7 +575,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/physics-simulation-fundamentals",
@@ -601,7 +601,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/post-effects-color-grading",
@@ -627,7 +627,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/procedural-compositing-workflows",
@@ -653,7 +653,32 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
+    },
+    {
+      "id": "/lessons/realtime-asset-budgets",
+      "title": "Real-time Asset Budgets",
+      "type": "lessons",
+      "oerType": "oer:LearningComponent",
+      "description": "How game engines render your work, and the budgets that follow from it: polygon counts, texel density, draw calls and texture memory.",
+      "searchText": "real-time asset budgets how game engines render your work, and the budgets that follow from it: polygon counts, texel density, draw calls and texture memory. explain how real-time rendering differs from offline rendering estimate polygon and texture budgets for an asset apply consistent texel density across a set of assets reduce draw calls with shared materials and texture atlases how game engines render your work, and the budgets that follow from it: polygon counts, texel density, draw calls and texture memory.\n",
+      "tags": [],
+      "difficulty": "",
+      "duration": "3 hours",
+      "author": "Michael Collins",
+      "course": "",
+      "learningObjectives": [
+        "Explain how real-time rendering differs from offline rendering",
+        "Estimate polygon and texture budgets for an asset",
+        "Apply consistent texel density across a set of assets",
+        "Reduce draw calls with shared materials and texture atlases"
+      ],
+      "prerequisites": [],
+      "published": true,
+      "version": "1.0.0",
+      "versionStatus": "latest",
+      "rubric": "",
+      "placeholder": true
     },
     {
       "id": "/lessons/realtime-engines",
@@ -680,7 +705,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/render-layers-passes",
@@ -706,7 +731,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/rendering-techniques",
@@ -732,7 +757,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/texturing-uv-mapping",
@@ -758,7 +783,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/lessons/vfx-compositing-integration",
@@ -784,7 +809,7 @@
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/exercises/3d-viewer-test",
@@ -937,6 +962,48 @@
       "placeholder": false
     },
     {
+      "id": "/exercises/baking-normal-maps",
+      "title": "Baking Normal Maps",
+      "type": "exercises",
+      "description": "",
+      "searchText": "baking normal maps blender bake detail from a high-poly sculpt onto a low-poly, game-ready mesh using normal and ambient occlusion maps.\n\n## learning objectives\n\n1. prepare high- and low-poly meshes for baking\n2. set up a cage and bake normal and ambient occlusion maps\n3. diagnose and fix common baking artifacts\n",
+      "tags": [
+        "Blender"
+      ],
+      "difficulty": "Advanced",
+      "duration": "",
+      "author": "Michael Collins",
+      "course": "",
+      "learningObjectives": [],
+      "prerequisites": [],
+      "published": true,
+      "version": "1.0.0",
+      "versionStatus": "latest",
+      "rubric": "",
+      "placeholder": true
+    },
+    {
+      "id": "/exercises/blocking-out-a-game-space",
+      "title": "Blocking Out a Game Space",
+      "type": "exercises",
+      "description": "",
+      "searchText": "blocking out a game space blender block out a small playable space with simple primitives to test scale, layout and sightlines before any detailed modeling.\n\n## learning objectives\n\n1. establish player scale and metrics for a space\n2. lay out a space for navigation and focal points\n3. iterate on a greybox before committing to detail\n",
+      "tags": [
+        "Blender"
+      ],
+      "difficulty": "Beginner",
+      "duration": "",
+      "author": "Michael Collins",
+      "course": "",
+      "learningObjectives": [],
+      "prerequisites": [],
+      "published": true,
+      "version": "1.0.0",
+      "versionStatus": "latest",
+      "rubric": "",
+      "placeholder": true
+    },
+    {
       "id": "/exercises/dmd100-lesson-1-daily-design-journal",
       "title": "Daily Design Journal",
       "type": "exercises",
@@ -998,6 +1065,28 @@
       "versionStatus": "latest",
       "rubric": "",
       "placeholder": false
+    },
+    {
+      "id": "/exercises/importing-assets-into-playcanvas",
+      "title": "Importing Assets into PlayCanvas",
+      "type": "exercises",
+      "description": "",
+      "searchText": "importing assets into playcanvas blender playcanvas export models and textures from blender and bring them into playcanvas with correct scale, materials and lighting.\n\n## learning objectives\n\n1. export gltf/glb files with correct transforms\n2. set up pbr materials in playcanvas\n3. light and preview assets in a real-time scene\n",
+      "tags": [
+        "Blender",
+        "PlayCanvas"
+      ],
+      "difficulty": "Beginner",
+      "duration": "",
+      "author": "Michael Collins",
+      "course": "",
+      "learningObjectives": [],
+      "prerequisites": [],
+      "published": true,
+      "version": "1.0.0",
+      "versionStatus": "latest",
+      "rubric": "",
+      "placeholder": true
     },
     {
       "id": "/exercises/introduction-to-animation",
@@ -1715,6 +1804,27 @@
       "versionStatus": "latest",
       "rubric": "",
       "placeholder": false
+    },
+    {
+      "id": "/exercises/texturing-low-poly-assets-with-a-palette-texture",
+      "title": "Texturing Low-poly Assets with a Palette Texture",
+      "type": "exercises",
+      "description": "",
+      "searchText": "texturing low-poly assets with a palette texture blender texture a set of low-poly assets with a single shared color-palette texture, a common technique for stylized games.\n\n## learning objectives\n\n1. unwrap uvs onto a shared palette texture\n2. use one material across many assets\n3. keep a consistent stylized color scheme\n",
+      "tags": [
+        "Blender"
+      ],
+      "difficulty": "Beginner",
+      "duration": "",
+      "author": "Michael Collins",
+      "course": "",
+      "learningObjectives": [],
+      "prerequisites": [],
+      "published": true,
+      "version": "1.0.0",
+      "versionStatus": "latest",
+      "rubric": "",
+      "placeholder": true
     },
     {
       "id": "/exercises/texturing-random-objects",
@@ -3058,6 +3168,28 @@
       "placeholder": false
     },
     {
+      "id": "/projects/modular-environment-kit",
+      "title": "Modular Environment Kit",
+      "type": "projects",
+      "description": "",
+      "searchText": "modular environment kit blender playcanvas build a kit of modular environment pieces that snap together on a grid, then use it to assemble a small scene.\n\n## learning objectives\n\n1. plan a modular grid and pivot conventions\n2. model and texture reusable pieces\n3. assemble a scene from the kit in a real-time engine\n",
+      "tags": [
+        "Blender",
+        "PlayCanvas"
+      ],
+      "difficulty": "Intermediate",
+      "duration": "",
+      "author": "Michael Collins",
+      "course": "",
+      "learningObjectives": [],
+      "prerequisites": [],
+      "published": true,
+      "version": "1.0.0",
+      "versionStatus": "latest",
+      "rubric": "",
+      "placeholder": true
+    },
+    {
       "id": "/projects/realtime-game-environment",
       "title": "Realtime Game Environment",
       "type": "projects",
@@ -3079,6 +3211,28 @@
       "versionStatus": "latest",
       "rubric": "",
       "placeholder": false
+    },
+    {
+      "id": "/projects/stylized-prop-set",
+      "title": "Stylized Prop Set",
+      "type": "projects",
+      "description": "",
+      "searchText": "stylized prop set blender playcanvas design and build a small set of stylized, game-ready props that share a palette and style, and present them in a real-time engine.\n\n## learning objectives\n\n1. design a cohesive set of props\n2. build each prop within a polygon budget\n3. texture the set with a shared palette\n4. present the set in playcanvas\n",
+      "tags": [
+        "Blender",
+        "PlayCanvas"
+      ],
+      "difficulty": "Beginner",
+      "duration": "",
+      "author": "Michael Collins",
+      "course": "",
+      "learningObjectives": [],
+      "prerequisites": [],
+      "published": true,
+      "version": "1.0.0",
+      "versionStatus": "latest",
+      "rubric": "",
+      "placeholder": true
     },
     {
       "id": "/projects/you-dont-see-that-everyday-object-posters",
@@ -5054,6 +5208,41 @@
       "placeholder": false
     },
     {
+      "id": "/pathways/cgi-foundations",
+      "title": "CGI Foundations",
+      "type": "pathways",
+      "oerType": "oer:Course",
+      "description": "The shared starting point for every DART pathway: the concepts and workflows of computer-generated imagery, from modeling and texturing to lighting, camera and rendering, practiced on two subjects and brought together in a final project.",
+      "searchText": "cgi foundations the shared starting point for every dart pathway: the concepts and workflows of computer-generated imagery, from modeling and texturing to lighting, camera and rendering, practiced on two subjects and brought together in a final project. cgi foundations modeling texturing lighting rendering blender understand the fundamental principles of computer-generated imagery (cgi) and its applications develop proficiency in using basic 3d modeling tools and techniques gain knowledge of the essential elements of 3d rendering, including lighting, shading, and texturing learn to create and manipulate 3d assets, including characters, environments, and props explore the pipeline and workflow of a typical cgi project from concept to final output analyze the history and evolution of cgi in various industries such as film, gaming, and advertising cgi foundations is where every dart pathway starts. you will learn how 3d images are made, from polygons to pixels, and practice each stage of the pipeline twice: once on an airline chair and once on a room. the pathway ends with a project that brings modeling, texturing, lighting and rendering together in work of your own.\n\n## after foundations\n\nfoundations is the prerequisite for every other pathway. on your next run of dart 303, choose a pathway that fits your interests, or explore them now t",
+      "tags": [
+        "CGI",
+        "Foundations",
+        "Modeling",
+        "Texturing",
+        "Lighting",
+        "Rendering",
+        "Blender"
+      ],
+      "difficulty": "Beginner",
+      "duration": "",
+      "author": "Michael Collins",
+      "course": "",
+      "learningObjectives": [
+        "Understand the fundamental principles of computer-generated imagery (CGI) and its applications",
+        "Develop proficiency in using basic 3D modeling tools and techniques",
+        "Gain knowledge of the essential elements of 3D rendering, including lighting, shading, and texturing",
+        "Learn to create and manipulate 3D assets, including characters, environments, and props",
+        "Explore the pipeline and workflow of a typical CGI project from concept to final output",
+        "Analyze the history and evolution of CGI in various industries such as film, gaming, and advertising"
+      ],
+      "prerequisites": [],
+      "published": true,
+      "version": "1.0.0",
+      "versionStatus": "latest",
+      "rubric": "",
+      "placeholder": false
+    },
+    {
       "id": "/pathways/compositor",
       "title": "Compositor Pathway",
       "type": "pathways",
@@ -5081,14 +5270,16 @@
         "Deliver final outputs to professional specifications"
       ],
       "prerequisites": [
-        "Basic understanding of images and color",
-        "Fundamental computer skills"
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
       ],
       "published": true,
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/pathways/digital-fabrication",
@@ -5096,39 +5287,24 @@
       "type": "pathways",
       "oerType": "oer:Course",
       "description": "Utilizes 3D printing or CNC machining to create physical objects from digital designs.",
-      "searchText": "digital fabrication utilizes 3d printing or cnc machining to create physical objects from digital designs. \nutilizes 3d printing or cnc machining to create physical objects from digital designs.\n\n## learning objectives\n\nobjective example\n\n## examples\n\n- example artist or studio\n\n\n## specializations\n\nthis pathway includes the following specializations:\n\n\n",
+      "searchText": "digital fabrication utilizes 3d printing or cnc machining to create physical objects from digital designs. \nutilizes 3d printing or cnc machining to create physical objects from digital designs.\n",
       "tags": [],
       "difficulty": "",
       "duration": "",
       "author": "Michael Collins",
       "course": "",
       "learningObjectives": [],
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
+      ],
       "published": true,
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
-    },
-    {
-      "id": "/pathways/fundamentals",
-      "title": "Fundamentals",
-      "type": "pathways",
-      "oerType": "oer:Course",
-      "description": "The essentials.",
-      "searchText": "fundamentals the essentials. \nthe essentials.\n\n## learning objectives\n\nobjective example\n\n## examples\n\n- example artist or studio\n\n\n## specializations\n\nthis pathway includes the following specializations:\n\n\n",
-      "tags": [],
-      "difficulty": "",
-      "duration": "",
-      "author": "Michael Collins",
-      "course": "",
-      "learningObjectives": [],
-      "prerequisites": [],
-      "published": true,
-      "version": "1.0.0",
-      "versionStatus": "latest",
-      "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/pathways/game-artist",
@@ -5145,8 +5321,8 @@
         "Interactive",
         "VR/AR"
       ],
-      "difficulty": "Intermediate",
-      "duration": "26 weeks",
+      "difficulty": "",
+      "duration": "",
       "author": "Michael Collins",
       "course": "",
       "learningObjectives": [
@@ -5158,8 +5334,10 @@
         "Collaborate with game development teams"
       ],
       "prerequisites": [
-        "Basic computer literacy",
-        "Interest in games and interactive media"
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
       ],
       "published": true,
       "version": "1.0.0",
@@ -5173,19 +5351,24 @@
       "type": "pathways",
       "oerType": "oer:Course",
       "description": "Designs gameplay mechanics, levels, and user experiences for video games.",
-      "searchText": "game design and development designs gameplay mechanics, levels, and user experiences for video games. \ndesigns gameplay mechanics, levels, and user experiences for video games.\n\n## learning objectives\n\nobjective example\n\n## examples\n\n- example artist or studio\n\n\n## specializations\n\nthis pathway includes the following specializations:\n\n\n",
+      "searchText": "game design and development designs gameplay mechanics, levels, and user experiences for video games. \ndesigns gameplay mechanics, levels, and user experiences for video games.\n",
       "tags": [],
       "difficulty": "",
       "duration": "",
       "author": "Michael Collins",
       "course": "",
       "learningObjectives": [],
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
+      ],
       "published": true,
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/pathways/illustration-and-visualization",
@@ -5193,19 +5376,24 @@
       "type": "pathways",
       "oerType": "oer:Course",
       "description": "Creates realistic architectural visualizations for design, marketing, or presentations.",
-      "searchText": "illustration and visualization creates realistic architectural visualizations for design, marketing, or presentations. \ncreates realistic architectural visualizations for design, marketing, or presentations.\n\n## learning objectives\n\nobjective example\n\n## examples\n\n- example artist or studio\n\n\n## specializations\n\nthis pathway includes the following specializations:\n\n\n",
+      "searchText": "illustration and visualization creates realistic architectural visualizations for design, marketing, or presentations. \ncreates realistic architectural visualizations for design, marketing, or presentations.\n",
       "tags": [],
       "difficulty": "",
       "duration": "",
       "author": "Michael Collins",
       "course": "",
       "learningObjectives": [],
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
+      ],
       "published": true,
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/pathways/lighting-and-cinematography",
@@ -5213,19 +5401,24 @@
       "type": "pathways",
       "oerType": "oer:Course",
       "description": "Sets up lighting and camera angles to create visually compelling 3D scenes.",
-      "searchText": "lighting and cinematography sets up lighting and camera angles to create visually compelling 3d scenes. \nsets up lighting and camera angles to create visually compelling 3d scenes.\n\n## learning objectives\n\nobjective example\n\n## examples\n\n- example artist or studio\n\n\n## specializations\n\nthis pathway includes the following specializations:\n\n\n",
+      "searchText": "lighting and cinematography sets up lighting and camera angles to create visually compelling 3d scenes. \nsets up lighting and camera angles to create visually compelling 3d scenes.\n",
       "tags": [],
       "difficulty": "",
       "duration": "",
       "author": "Michael Collins",
       "course": "",
       "learningObjectives": [],
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
+      ],
       "published": true,
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/pathways/motion-graphics",
@@ -5233,19 +5426,24 @@
       "type": "pathways",
       "oerType": "oer:Course",
       "description": "Creates animated graphics for multimedia projects, often involving typography and visual effects.",
-      "searchText": "motion graphics creates animated graphics for multimedia projects, often involving typography and visual effects. \ncreates animated graphics for multimedia projects, often involving typography and visual effects.\n\n## learning objectives\n\nobjective example\n\n## examples\n\n- example artist or studio\n\n\n## specializations\n\nthis pathway includes the following specializations:\n\n\n",
+      "searchText": "motion graphics creates animated graphics for multimedia projects, often involving typography and visual effects. \ncreates animated graphics for multimedia projects, often involving typography and visual effects.\n",
       "tags": [],
       "difficulty": "",
       "duration": "",
       "author": "Michael Collins",
       "course": "",
       "learningObjectives": [],
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
+      ],
       "published": true,
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/pathways/product-design",
@@ -5253,19 +5451,24 @@
       "type": "pathways",
       "oerType": "oer:Course",
       "description": "Designs consumer products in 3D for manufacturing or visualization purposes.",
-      "searchText": "product design designs consumer products in 3d for manufacturing or visualization purposes. \ndesigns consumer products in 3d for manufacturing or visualization purposes.\n\n## learning objectives\n\nobjective example\n\n## examples\n\n- example artist or studio\n\n\n## specializations\n\nthis pathway includes the following specializations:\n\n\n",
+      "searchText": "product design designs consumer products in 3d for manufacturing or visualization purposes. \ndesigns consumer products in 3d for manufacturing or visualization purposes.\n",
       "tags": [],
       "difficulty": "",
       "duration": "",
       "author": "Michael Collins",
       "course": "",
       "learningObjectives": [],
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
+      ],
       "published": true,
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/pathways/production-management",
@@ -5273,19 +5476,24 @@
       "type": "pathways",
       "oerType": "oer:Course",
       "description": "Oversees the planning and execution of 3D projects, ensuring deadlines and budgets are met.",
-      "searchText": "production management oversees the planning and execution of 3d projects, ensuring deadlines and budgets are met. \n oversees the planning and execution of 3d projects, ensuring deadlines and budgets are met.\n\n## learning objectives\n\nobjective example\n\n## examples\n\n- example artist or studio\n\n\n## specializations\n\nthis pathway includes the following specializations:\n\n\n",
+      "searchText": "production management oversees the planning and execution of 3d projects, ensuring deadlines and budgets are met. \noversees the planning and execution of 3d projects, ensuring deadlines and budgets are met.\n",
       "tags": [],
       "difficulty": "",
       "duration": "",
       "author": "Michael Collins",
       "course": "",
       "learningObjectives": [],
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
+      ],
       "published": true,
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/pathways/short-film",
@@ -5312,14 +5520,16 @@
         "Understand animation production pipelines and workflows"
       ],
       "prerequisites": [
-        "Basic artistic skills",
-        "Fundamental computer literacy"
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
       ],
       "published": true,
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/pathways/short-film-and-vfx",
@@ -5347,14 +5557,16 @@
         "Understand the full pipeline from pre-production to post-production"
       ],
       "prerequisites": [
-        "Basic understanding of 3D software",
-        "Fundamental artistic skills"
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
       ],
       "published": true,
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/pathways/visual-effects-vfx",
@@ -5362,19 +5574,24 @@
       "type": "pathways",
       "oerType": "oer:Course",
       "description": "Integrates CGI elements into live-action footage and blends them seamlessly.",
-      "searchText": "visual effects (vfx) integrates cgi elements into live-action footage and blends them seamlessly. \nintegrates cgi elements into live-action footage and blends them seamlessly.\n\n## learning objectives\n\nobjective example\n\n## examples\n\n- example artist or studio\n\n\n## specializations\n\nthis pathway includes the following specializations:\n\n\n",
+      "searchText": "visual effects (vfx) integrates cgi elements into live-action footage and blends them seamlessly. \nintegrates cgi elements into live-action footage and blends them seamlessly.\n",
       "tags": [],
       "difficulty": "",
       "duration": "",
       "author": "Michael Collins",
       "course": "",
       "learningObjectives": [],
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "__typename": "pathways",
+          "pathway": "cgi-foundations"
+        }
+      ],
       "published": true,
       "version": "1.0.0",
       "versionStatus": "latest",
       "rubric": "",
-      "placeholder": false
+      "placeholder": true
     },
     {
       "id": "/specializations/3d-design",
@@ -5488,33 +5705,6 @@
       "author": "Michael Collins",
       "course": "",
       "learningObjectives": [],
-      "prerequisites": [],
-      "published": true,
-      "version": "1.0.0",
-      "versionStatus": "latest",
-      "rubric": "",
-      "placeholder": false
-    },
-    {
-      "id": "/specializations/cgi-foundations",
-      "title": "CGI Foundations",
-      "type": "specializations",
-      "oerType": "oer:InstructionalPattern",
-      "description": "Master the fundamental concepts and techniques of computer-generated imagery. This specialization covers essential 3D modeling, texturing, lighting, and rendering principles that form the foundation for all CGI work.",
-      "searchText": "cgi foundations master the fundamental concepts and techniques of computer-generated imagery. this specialization covers essential 3d modeling, texturing, lighting, and rendering principles that form the foundation for all cgi work. understand the fundamental principles of computer-generated imagery (cgi) and its applications develop proficiency in using basic 3d modeling tools and techniques gain knowledge of the essential elements of 3d rendering, including lighting, shading, and texturing learn to create and manipulate 3d assets, including characters, environments, and props explore the pipeline and workflow of a typical cgi project from concept to final output analyze the history and evolution of cgi in various industries such as film, gaming, and advertising \nthis foundational specialization introduces students to the core concepts and workflows of computer-generated imagery. students will learn industry-standard terminology, basic 3d modeling techniques, and the principles of materials, lighting, and rendering that apply across all cgi disciplines.\n\n## lessons\n\nhistory, modeling, texturing/uv, lighting, camera, rendering\n\n## projects\n\n- modeling a chair\n- modeling a room\n\n## test-out requirements\n\n1. polygonal models have good edge flow\n2. models h",
-      "tags": [],
-      "difficulty": "Beginner",
-      "duration": "8 weeks",
-      "author": "Michael Collins",
-      "course": "",
-      "learningObjectives": [
-        "Understand the fundamental principles of computer-generated imagery (CGI) and its applications",
-        "Develop proficiency in using basic 3D modeling tools and techniques",
-        "Gain knowledge of the essential elements of 3D rendering, including lighting, shading, and texturing",
-        "Learn to create and manipulate 3D assets, including characters, environments, and props",
-        "Explore the pipeline and workflow of a typical CGI project from concept to final output",
-        "Analyze the history and evolution of CGI in various industries such as film, gaming, and advertising"
-      ],
       "prerequisites": [],
       "published": true,
       "version": "1.0.0",
@@ -5644,26 +5834,6 @@
       "oerType": "oer:LearningComponent",
       "description": "",
       "searchText": "environment design \n## who it's for\n\nto be defined\n\n## learning objectives\n\n1. objective example\n\n\n\n## lessons\n\nto be defined\n\n\n",
-      "tags": [],
-      "difficulty": "",
-      "duration": "",
-      "author": "Michael Collins",
-      "course": "",
-      "learningObjectives": [],
-      "prerequisites": [],
-      "published": true,
-      "version": "1.0.0",
-      "versionStatus": "latest",
-      "rubric": "",
-      "placeholder": false
-    },
-    {
-      "id": "/specializations/fundamentals",
-      "title": "Fundamentals",
-      "type": "specializations",
-      "oerType": "oer:LearningComponent",
-      "description": "",
-      "searchText": "fundamentals \n## who it's for\n\nto be defined\n\n## learning objectives\n\n1. objective example\n\n\n\n## lessons\n\nto be defined\n\n\n",
       "tags": [],
       "difficulty": "",
       "duration": "",
@@ -6179,19 +6349,22 @@
         "blender",
         "particle",
         "modeling",
+        "texturing",
         "rendering",
+        "lighting",
+        "camera",
         "environment",
         "asset",
+        "pipeline",
+        "cgi",
+        "foundations",
         "game development",
         "real-time",
         "3d modeling",
         "game engine",
         "interactive",
         "vr/ar",
-        "texturing",
-        "lighting",
-        "material",
-        "pipeline"
+        "material"
       ],
       "actionTypes": [],
       "contentTypes": [
@@ -6233,7 +6406,10 @@
         "modeling",
         "topology",
         "mesh",
-        "geometry"
+        "geometry",
+        "rendering",
+        "material",
+        "asset"
       ],
       "actionTypes": [],
       "contentTypes": [
@@ -6307,8 +6483,15 @@
         "animation",
         "rendering",
         "lighting",
+        "modeling",
+        "texturing",
         "character",
-        "pipeline"
+        "environment",
+        "asset",
+        "pipeline",
+        "cgi",
+        "foundations",
+        "blender"
       ],
       "actionTypes": [],
       "contentTypes": [
@@ -6343,18 +6526,21 @@
         "sculpting",
         "double diamond",
         "design thinking",
-        "compositing",
-        "pipeline",
-        "short film",
-        "storytelling",
-        "production pipeline",
         "texturing",
         "rendering",
         "lighting",
-        "material",
         "camera",
         "environment",
         "asset",
+        "pipeline",
+        "cgi",
+        "foundations",
+        "blender",
+        "compositing",
+        "short film",
+        "storytelling",
+        "production pipeline",
+        "material",
         "keyframe",
         "simulation"
       ],
@@ -6388,13 +6574,14 @@
     },
     "material": {
       "relatedConcepts": [
+        "rendering",
+        "polygon",
+        "asset",
         "lighting",
         "shader",
-        "asset",
         "texturing",
         "uv mapping",
         "modeling",
-        "rendering",
         "character"
       ],
       "actionTypes": [],
@@ -6411,9 +6598,17 @@
         "environment",
         "level design",
         "asset",
+        "material",
+        "polygon",
         "blender",
         "camera",
         "modeling",
+        "texturing",
+        "character",
+        "pipeline",
+        "cgi",
+        "foundations",
+        "rendering",
         "topology",
         "game development",
         "real-time",
@@ -6421,10 +6616,6 @@
         "game engine",
         "interactive",
         "vr/ar",
-        "texturing",
-        "material",
-        "character",
-        "pipeline",
         "shader"
       ],
       "actionTypes": [],
@@ -6451,15 +6642,17 @@
         "blender",
         "lighting",
         "camera",
+        "modeling",
+        "texturing",
+        "character",
+        "pipeline",
+        "cgi",
+        "foundations",
         "node",
         "post-production",
         "color grading",
         "nuke",
-        "after effects",
-        "modeling",
-        "texturing",
-        "character",
-        "pipeline"
+        "after effects"
       ],
       "actionTypes": [],
       "contentTypes": [
@@ -6482,6 +6675,12 @@
         "playcanvas",
         "github",
         "modeling",
+        "texturing",
+        "camera",
+        "character",
+        "pipeline",
+        "cgi",
+        "foundations",
         "topology",
         "game development",
         "real-time",
@@ -6493,11 +6692,8 @@
         "simulation",
         "compositing",
         "vfx",
-        "pipeline",
         "short film",
         "production pipeline",
-        "texturing",
-        "character",
         "shader"
       ],
       "actionTypes": [],
@@ -6530,23 +6726,30 @@
         "lighting",
         "environment",
         "level design",
-        "shader",
         "material",
+        "polygon",
+        "shader",
+        "blender",
+        "playcanvas",
+        "texturing",
         "modeling",
+        "camera",
+        "character",
+        "pipeline",
+        "cgi",
+        "foundations",
         "topology",
         "game development",
         "real-time",
         "3d modeling",
         "game engine",
         "interactive",
-        "vr/ar",
-        "texturing",
-        "character",
-        "pipeline"
+        "vr/ar"
       ],
       "actionTypes": [],
       "contentTypes": [
         "lessons",
+        "exercises",
         "pathways",
         "specializations"
       ],
@@ -6685,20 +6888,24 @@
         "sculpting",
         "blender",
         "substance painter",
+        "asset",
         "texturing",
         "modeling",
         "rendering",
         "lighting",
+        "camera",
         "character",
         "environment",
-        "asset",
-        "pipeline"
+        "pipeline",
+        "cgi",
+        "foundations"
       ],
       "actionTypes": [],
       "contentTypes": [
         "lessons",
         "exercises",
         "lectures",
+        "pathways",
         "specializations"
       ],
       "prerequisites": [],
@@ -6744,6 +6951,35 @@
       "prerequisites": [],
       "leadsTo": []
     },
+    "pipeline": {
+      "relatedConcepts": [
+        "modeling",
+        "texturing",
+        "rendering",
+        "lighting",
+        "camera",
+        "character",
+        "environment",
+        "asset",
+        "cgi",
+        "foundations",
+        "blender",
+        "animation",
+        "compositing",
+        "short film",
+        "storytelling",
+        "production pipeline",
+        "simulation",
+        "vfx"
+      ],
+      "actionTypes": [],
+      "contentTypes": [
+        "pathways",
+        "specializations"
+      ],
+      "prerequisites": [],
+      "leadsTo": []
+    },
     "3d printing": {
       "relatedConcepts": [],
       "actionTypes": [],
@@ -6768,32 +7004,6 @@
       "actionTypes": [],
       "contentTypes": [
         "pathways"
-      ],
-      "prerequisites": [],
-      "leadsTo": []
-    },
-    "pipeline": {
-      "relatedConcepts": [
-        "animation",
-        "compositing",
-        "character",
-        "short film",
-        "storytelling",
-        "production pipeline",
-        "simulation",
-        "vfx",
-        "environment",
-        "camera",
-        "modeling",
-        "texturing",
-        "rendering",
-        "lighting",
-        "asset"
-      ],
-      "actionTypes": [],
-      "contentTypes": [
-        "pathways",
-        "specializations"
       ],
       "prerequisites": [],
       "leadsTo": []
@@ -6910,17 +7120,17 @@
     ]
   },
   "stats": {
-    "totalItems": 287,
+    "totalItems": 292,
     "contentTypes": {
-      "lessons": 32,
-      "exercises": 46,
-      "projects": 64,
+      "lessons": 33,
+      "exercises": 50,
+      "projects": 66,
       "lectures": 4,
       "articles": 86,
       "tutorials": 6,
-      "pathways": 13,
+      "pathways": 14,
       "specializations": 36
     },
-    "buildDate": "2026-09-28T22:13:35.005Z"
+    "buildDate": "2026-09-28T22:14:56.115Z"
   }
 }

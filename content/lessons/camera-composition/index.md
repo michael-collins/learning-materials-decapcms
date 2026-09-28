@@ -20,6 +20,14 @@ authorUrl: https://michaelcollins.xyz
 license: 'CC BY 4.0'
 version: '1.0.0'
 versionStatus: 'latest'
+placeholder: true
+outline:
+  - title: Lecture
+    path: lecture
+    items:
+      - title: Introduction to Cameras, Lighting, and Rendering
+        path: introduction-to-cameras-lighting-and-rendering
+        content: lectures/introduction-to-cameras-lighting-and-rendering
 ---
 
 Learn how to set up and control virtual cameras, applying cinematography and composition principles to create professional-quality renders.

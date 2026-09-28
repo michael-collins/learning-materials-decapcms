@@ -21,6 +21,23 @@ authorUrl: https://michaelcollins.xyz
 license: 'CC BY 4.0'
 version: '1.0.0'
 versionStatus: 'latest'
+placeholder: true
+outline:
+  - title: Lecture
+    path: lecture
+    items:
+      - title: Introduction to Cameras, Lighting, and Rendering
+        path: introduction-to-cameras-lighting-and-rendering
+        content: lectures/introduction-to-cameras-lighting-and-rendering
+  - title: Exercises
+    path: exercises
+    items:
+      - title: Lighting and Rendering the Airline Chair
+        path: lighting-and-rendering-the-airline-chair
+        content: exercises/lighting-and-rendering-the-airline-chair
+      - title: Rendering a room
+        path: rendering-a-room
+        content: exercises/rendering-a-room
 ---
 
 Master the rendering process from setup to final output, learning how to configure render engines and optimize settings for professional results.
