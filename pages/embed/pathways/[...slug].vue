@@ -68,6 +68,7 @@ const oerSchema = computed(() => {
       <CollectionItem
         :breadcrumbs="[]"
         :title="pathway.title"
+        :placeholder="!!(pathway.placeholder ?? pathway.meta?.placeholder)"
         :description="pathway.description"
         :date="pathway.date"
         :image="pathway.image"

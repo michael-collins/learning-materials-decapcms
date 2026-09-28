@@ -72,6 +72,7 @@ const oerSchema = computed(() => {
       <CollectionItem
         :breadcrumbs="isEmbed ? [] : breadcrumbs"
         :title="lecture.title"
+        :placeholder="!!(lecture.placeholder ?? lecture.meta?.placeholder)"
         :date="lecture.date"
         :authors="lecture.authors"
         :author="lecture.author"

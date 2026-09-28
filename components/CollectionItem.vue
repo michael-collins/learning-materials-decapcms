@@ -45,6 +45,8 @@ interface Props {
   versionStatus?: string
   version?: string
   hideMenu?: boolean
+  /** Stub content still being developed (frontmatter `placeholder: true`) */
+  placeholder?: boolean
   prerequisites?: Array<{
     __typename: string
     lesson?: string
@@ -425,7 +427,7 @@ const copyCitation = async () => {
           loading="eager"
         />
         
-        <h1 class="text-4xl font-bold tracking-tight mb-4 flex items-center gap-3">
+        <h1 class="text-4xl font-bold tracking-tight mb-4 flex flex-wrap items-center gap-3">
           {{ title }}
           <span
             v-if="versionStatus === 'archived' && !version"
@@ -433,6 +435,7 @@ const copyCitation = async () => {
           >
             Archived
           </span>
+          <InDevelopmentBadge v-if="placeholder" size="md" />
         </h1>
         
         <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
@@ -518,6 +521,13 @@ const copyCitation = async () => {
 
         <p v-if="description" class="mt-4 text-lg text-muted-foreground leading-relaxed">
           {{ description }}
+        </p>
+
+        <p
+          v-if="placeholder"
+          class="mt-6 rounded-lg border border-dashed border-muted-foreground/40 bg-muted/40 px-4 py-3 text-sm text-muted-foreground"
+        >
+          This is still being developed. Its instructions, resources and assessment details may change.
         </p>
       </header>
 

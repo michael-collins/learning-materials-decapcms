@@ -196,27 +196,26 @@ const lessonOutlineNav = computed(() => {
     return `/${collection}/${slug}`
   }
 
-  const walkNodes = (nodes: any[], categoryTitle: string | null = null) => {
+  // Add every linked descendant to the group, in outline order, at any depth.
+  const collectInto = (group: CategoryGroup, nodes: any[]) => {
+    for (const child of nodes) {
+      if (child.content) {
+        const href = resolveHref(child.content)
+        if (href) group.items.push({ title: child.title, href, content: child.content })
+      }
+      if (Array.isArray(child.items) && child.items.length) collectInto(group, child.items)
+    }
+  }
+
+  const walkNodes = (nodes: any[]) => {
     for (const node of nodes) {
       const hasChildren = Array.isArray(node.items) && node.items.length > 0
 
       if (hasChildren) {
-        // This is a category node — recurse with its title as the category
+        // Top-level node with children is a category
         const group: CategoryGroup = { title: node.title, path: node.path, items: [] }
         groups.push(group)
-        // Walk children; leaf items with content go into this group
-        for (const child of node.items) {
-          if (child.content) {
-            const href = resolveHref(child.content)
-            if (href) group.items.push({ title: child.title, href, content: child.content })
-          }
-          // Deeper nesting: recurse into child's children
-          if (Array.isArray(child.items) && child.items.length) {
-            walkNodes(child.items, node.title)
-          }
-        }
-      } else if (node.content && categoryTitle) {
-        // Leaf in a category — already handled by parent recursion
+        collectInto(group, node.items)
       } else if (node.content) {
         // Top-level leaf with content (no category)
         const href = resolveHref(node.content)
@@ -268,6 +267,7 @@ const oerSchema = computed(() => {
       <CollectionItem
         :breadcrumbs="isEmbed ? [] : breadcrumbs"
         :title="lesson.title"
+        :placeholder="!!(lesson.placeholder ?? lesson.meta?.placeholder)"
         :description="lesson.description"
         :date="lesson.date"
         :license="lesson.license"

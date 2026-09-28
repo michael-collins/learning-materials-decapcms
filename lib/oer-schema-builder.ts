@@ -16,11 +16,42 @@ import {
   getAIULDescription,
   parseDuration
 } from './oer-schema-utils';
+import { parseContentRef, prerequisiteToRef, refPath } from './content-refs';
 
 export interface OERSchema {
   '@context': string;
   '@type': string;
   [key: string]: any;
+}
+
+/**
+ * Typed prerequisites (`{ __typename: 'pathways', pathway: 'x' }`) as
+ * AlignmentObjects pointing at the prerequisite's URL.
+ */
+function buildPrerequisiteAlignments(prerequisites: unknown, baseUrl: string): any[] {
+  if (!Array.isArray(prerequisites)) return [];
+  return prerequisites
+    .map(prerequisiteToRef)
+    .filter((ref): ref is NonNullable<typeof ref> => !!ref)
+    .map(ref => ({
+      '@type': 'AlignmentObject',
+      'alignmentType': 'prerequisite',
+      'targetUrl': `${baseUrl}${refPath(ref)}`
+    }));
+}
+
+/** Every linked node of an outline, in order, as `hasPart` entries. */
+function buildOutlineParts(outline: unknown, baseUrl: string): any[] {
+  const parts: any[] = [];
+  const walk = (nodes: any[]) => {
+    for (const node of nodes) {
+      const ref = parseContentRef(node?.content);
+      if (ref) parts.push({ '@id': `${baseUrl}${refPath(ref)}`, 'name': node.title });
+      if (Array.isArray(node?.items)) walk(node.items);
+    }
+  };
+  if (Array.isArray(outline)) walk(outline);
+  return parts;
 }
 
 /**
@@ -393,13 +424,22 @@ export function buildPathwaySchema(doc: ParsedContent, specializations: ParsedCo
     }));
   }
   
-  // Specializations as hasPart
-  if (specializations && specializations.length > 0) {
+  // Parts: the outline when the pathway has one, otherwise its specializations
+  const outlineParts = buildOutlineParts(doc.outline, baseUrl);
+  if (outlineParts.length > 0) {
+    schema.hasPart = outlineParts;
+  } else if (specializations && specializations.length > 0) {
     schema.hasPart = specializations.map(spec => ({
       '@type': 'oer:InstructionalPattern',
       '@id': `${baseUrl}/specializations/${spec.slug}`,
       'name': spec.title
     }));
+  }
+
+  // Prerequisites (e.g. CGI Foundations)
+  const pathwayPrerequisites = buildPrerequisiteAlignments(doc.prerequisites, baseUrl);
+  if (pathwayPrerequisites.length > 0) {
+    schema.coursePrerequisites = pathwayPrerequisites;
   }
   
   // Author
@@ -671,47 +711,9 @@ export function buildLessonSchema(doc: ParsedContent, parentSpecialization?: Par
   }
   
   // Prerequisites (coursePrerequisites per Schema.org/OER Schema)
-  if (doc.prerequisites && doc.prerequisites.length > 0) {
-    schema.coursePrerequisites = doc.prerequisites.map((prereq: any) => {
-      const typename = prereq.__typename;
-      const typeMap: Record<string, string> = {
-        lessons: 'lessons',
-        lectures: 'lectures',
-        tutorials: 'tutorials',
-        exercises: 'exercises',
-        articles: 'articles',
-        projects: 'projects',
-        specializations: 'specializations',
-        pathways: 'pathways'
-      };
-      
-      const collection = typeMap[typename];
-      if (!collection) return null;
-      
-      // Get the slug from the appropriate field
-      const fieldMap: Record<string, string> = {
-        lessons: 'lesson',
-        lectures: 'lecture',
-        tutorials: 'tutorial',
-        exercises: 'exercise',
-        articles: 'article',
-        projects: 'project',
-        specializations: 'specialization',
-        pathways: 'pathway'
-      };
-      
-      const field = fieldMap[typename];
-      const slug = prereq[field];
-      
-      if (!slug) return null;
-      
-      // Return as AlignmentObject with URL reference
-      return {
-        '@type': 'AlignmentObject',
-        'alignmentType': 'prerequisite',
-        'targetUrl': `${baseUrl}/${collection}/${slug}`
-      };
-    }).filter(Boolean);
+  const lessonPrerequisites = buildPrerequisiteAlignments(doc.prerequisites, baseUrl);
+  if (lessonPrerequisites.length > 0) {
+    schema.coursePrerequisites = lessonPrerequisites;
   }
   
   // License

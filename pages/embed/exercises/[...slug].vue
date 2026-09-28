@@ -76,6 +76,7 @@ const oerSchema = computed(() => {
       <CollectionItem
         :breadcrumbs="[]"
         :title="exercise.title"
+        :placeholder="!!(exercise.placeholder ?? exercise.meta?.placeholder)"
         :date="exercise.date"
         :author="exercise.author"
         :authorUrl="exercise.authorUrl"

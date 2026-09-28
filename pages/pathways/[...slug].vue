@@ -119,6 +119,7 @@ const handleSelectSpec = (spec: any) => {
       <CollectionItem
         :breadcrumbs="isEmbed ? [] : breadcrumbs"
         :title="pathway.title"
+        :placeholder="!!(pathway.placeholder ?? pathway.meta?.placeholder)"
         :description="pathway.description"
         :image="pathway.image"
         :imageAlt="pathway.imageAlt"
