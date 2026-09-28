@@ -42,6 +42,7 @@ collections:
         hint: "Course codes associated with this content (e.g., DART 303). Multiple courses are supported."
       - {label: "License", name: "license", widget: "select", required: false, default: "CC BY 4.0", options: ["CC BY 4.0", "CC BY-SA 4.0", "CC BY-NC 4.0", "CC BY-NC-SA 4.0", "CC BY-ND 4.0", "CC BY-NC-ND 4.0", "CC0 1.0", "All Rights Reserved"]}
       - {label: "Allow Embedding", name: "allowEmbed", widget: "boolean", default: false, required: false}
+      - {label: "In development", name: "placeholder", widget: "boolean", default: false, required: false, hint: "A stub that will be developed into the real item. Shown with an In development badge on the site."}
       - {label: "Version", name: "version", widget: "hidden", default: "1.0.0"}
       - {label: "Version Status", name: "versionStatus", widget: "hidden", default: "latest"}
       - {label: "Body", name: "body", widget: "markdown"}
@@ -148,6 +149,7 @@ collections:
         hint: "Course codes associated with this content (e.g., DART 303). Multiple courses are supported."
       - {label: "License", name: "license", widget: "select", required: false, default: "CC BY 4.0", options: ["CC BY 4.0", "CC BY-SA 4.0", "CC BY-NC 4.0", "CC BY-NC-SA 4.0", "CC BY-ND 4.0", "CC BY-NC-ND 4.0", "CC0 1.0", "All Rights Reserved"]}
       - {label: "Allow Embedding", name: "allowEmbed", widget: "boolean", default: false, required: false}
+      - {label: "In development", name: "placeholder", widget: "boolean", default: false, required: false, hint: "A stub that will be developed into the real item. Shown with an In development badge on the site."}
       - {label: "Version", name: "version", widget: "hidden", default: "1.0.0"}
       - {label: "Version Status", name: "versionStatus", widget: "hidden", default: "latest"}
       - label: "Prerequisites"
@@ -267,6 +269,7 @@ collections:
       - {label: "Author (legacy)", name: "author", widget: "string", required: false, hint: "Legacy single author. Use the Authors list above for new content."}
       - {label: "Author URL (legacy)", name: "authorUrl", widget: "string", required: false}
       - {label: "Published", name: "published", widget: "boolean", default: true}
+      - {label: "In development", name: "placeholder", widget: "boolean", default: false, required: false, hint: "A stub that will be developed into the real item. Shown with an In development badge on the site."}
       - {label: "Allow Embedding", name: "allowEmbed", widget: "boolean", default: true, hint: "Enable iframe embedding for this content"}
       - {label: "Version", name: "version", widget: "hidden", default: "1.0.0"}
       - {label: "Version Status", name: "versionStatus", widget: "hidden", default: "latest"}
@@ -387,6 +390,7 @@ collections:
       - {label: "Author (legacy)", name: "author", widget: "string", required: false, hint: "Legacy single author. Use the Authors list above for new content."}
       - {label: "Author URL (legacy)", name: "authorUrl", widget: "string", required: false}
       - {label: "Published", name: "published", widget: "boolean", default: true}
+      - {label: "In development", name: "placeholder", widget: "boolean", default: false, required: false, hint: "A stub that will be developed into the real item. Shown with an In development badge on the site."}
       - {label: "Allow Embedding", name: "allowEmbed", widget: "boolean", default: true, hint: "Enable iframe embedding for this content"}
       - {label: "Version", name: "version", widget: "hidden", default: "1.0.0"}
       - {label: "Version Status", name: "versionStatus", widget: "hidden", default: "latest"}
@@ -637,7 +641,7 @@ collections:
       - {label: "Slug", name: "slug", widget: "string"}
       - {label: "Type", name: "type", widget: "hidden", default: "oer:Course"}
       - {label: "Description", name: "description", widget: "text", required: false}
-      - {label: "Difficulty", name: "difficulty", widget: "select", options: ["Beginner", "Intermediate", "Advanced"]}
+      - {label: "Difficulty", name: "difficulty", widget: "select", required: false, options: ["Beginner", "Intermediate", "Advanced"], hint: "For single-level pathways. Multi-level pathways use Levels below."}
       - {label: "Estimated Duration", name: "estimatedDuration", widget: "string", required: false, hint: "e.g., '12 weeks', '6 months'"}
       - label: "Courses"
         name: "courses"
@@ -667,6 +671,30 @@ collections:
         widget: "list"
         required: false
         field: {label: "Objective", name: "objective", widget: "text"}
+      - label: "Outline"
+        name: "outline"
+        widget: "list"
+        required: false
+        import_children: false
+        show_levels: true
+        hint: "The route through this pathway. Top-level entries are modules; their children link lessons, lectures, exercises and projects. Tag an entry with a level when it only applies to that level."
+      - label: "Levels"
+        name: "levels"
+        widget: "select"
+        multiple: true
+        required: false
+        options: ["Beginner", "Intermediate", "Advanced"]
+        hint: "Levels this pathway is offered at. Leave empty for a single-level pathway such as CGI Foundations."
+      - label: "Test-out criteria"
+        name: "testOutCriteria"
+        widget: "list"
+        required: false
+        field: {label: "Criterion", name: "criterion", widget: "text"}
+        hint: "What a student must show to test out of this pathway. Students request a test-out from the instructor."
+      - {label: "Target Role", name: "targetRole", widget: "string", required: false}
+      - {label: "Who It's For", name: "whoItsFor", widget: "text", required: false}
+      - {label: "Skills", name: "skills", widget: "list", required: false}
+      - {label: "Tools", name: "tools", widget: "list", required: false}
       - label: "Prerequisites"
         name: "prerequisites"
         widget: "list"
@@ -742,6 +770,7 @@ collections:
           - {label: "URL", name: "url", widget: "string", required: false, hint: "Author's website or profile URL"}
       - {label: "Author (legacy)", name: "author", widget: "string", required: false, hint: "Legacy single author. Use the Authors list above for new content."}
       - {label: "Published", name: "published", widget: "boolean", default: true}
+      - {label: "In development", name: "placeholder", widget: "boolean", default: false, required: false, hint: "A stub that will be developed into the real item. Shown with an In development badge on the site."}
       - {label: "Allow Embedding", name: "allowEmbed", widget: "boolean", default: true}
       - {label: "License", name: "license", widget: "select", required: false, default: "CC BY 4.0", options: ["CC BY 4.0", "CC BY-SA 4.0", "CC BY-NC 4.0", "CC BY-NC-SA 4.0", "CC BY-ND 4.0", "CC BY-NC-ND 4.0", "CC0 1.0", "All Rights Reserved"]}
       - {label: "AI Usage Licenses", name: "aiLicense", widget: "select", required: false, multiple: true, default: ["AIUL-WA"], options: ["AIUL-NA", "AIUL-NA-WR", "AIUL-NA-IM", "AIUL-NA-VD", "AIUL-NA-AU", "AIUL-NA-3D", "AIUL-NA-TR", "AIUL-NA-MX", "AIUL-NA-CO", "AIUL-WA", "AIUL-WA-WR", "AIUL-WA-IM", "AIUL-WA-VD", "AIUL-WA-AU", "AIUL-WA-3D", "AIUL-WA-TR", "AIUL-WA-MX", "AIUL-WA-CO", "AIUL-CD", "AIUL-CD-WR", "AIUL-CD-IM", "AIUL-CD-VD", "AIUL-CD-AU", "AIUL-CD-3D", "AIUL-CD-TR", "AIUL-CD-MX", "AIUL-CD-CO", "AIUL-TC", "AIUL-TC-WR", "AIUL-TC-IM", "AIUL-TC-VD", "AIUL-TC-AU", "AIUL-TC-3D", "AIUL-TC-TR", "AIUL-TC-MX", "AIUL-TC-CO", "AIUL-DP", "AIUL-DP-WR", "AIUL-DP-IM", "AIUL-DP-VD", "AIUL-DP-AU", "AIUL-DP-3D", "AIUL-DP-TR", "AIUL-DP-MX", "AIUL-DP-CO", "AIUL-IU", "AIUL-IU-WR", "AIUL-IU-IM", "AIUL-IU-VD", "AIUL-IU-AU", "AIUL-IU-3D", "AIUL-IU-TR", "AIUL-IU-MX", "AIUL-IU-CO"], hint: "Select one or more AI usage policies"}
@@ -789,6 +818,7 @@ collections:
       - {label: "AI Usage Licenses", name: "aiLicense", widget: "select", required: false, multiple: true, default: ["AIUL-WA"], options: ["AIUL-NA", "AIUL-NA-WR", "AIUL-NA-IM", "AIUL-NA-VD", "AIUL-NA-AU", "AIUL-NA-3D", "AIUL-NA-TR", "AIUL-NA-MX", "AIUL-NA-CO", "AIUL-WA", "AIUL-WA-WR", "AIUL-WA-IM", "AIUL-WA-VD", "AIUL-WA-AU", "AIUL-WA-3D", "AIUL-WA-TR", "AIUL-WA-MX", "AIUL-WA-CO", "AIUL-CD", "AIUL-CD-WR", "AIUL-CD-IM", "AIUL-CD-VD", "AIUL-CD-AU", "AIUL-CD-3D", "AIUL-CD-TR", "AIUL-CD-MX", "AIUL-CD-CO", "AIUL-TC", "AIUL-TC-WR", "AIUL-TC-IM", "AIUL-TC-VD", "AIUL-TC-AU", "AIUL-TC-3D", "AIUL-TC-TR", "AIUL-TC-MX", "AIUL-TC-CO", "AIUL-DP", "AIUL-DP-WR", "AIUL-DP-IM", "AIUL-DP-VD", "AIUL-DP-AU", "AIUL-DP-3D", "AIUL-DP-TR", "AIUL-DP-MX", "AIUL-DP-CO", "AIUL-IU", "AIUL-IU-WR", "AIUL-IU-IM", "AIUL-IU-VD", "AIUL-IU-AU", "AIUL-IU-3D", "AIUL-IU-TR", "AIUL-IU-MX", "AIUL-IU-CO"]}
       - {label: "Tags", name: "tags", widget: "list", required: false}
       - {label: "Published", name: "published", widget: "boolean", default: true}
+      - {label: "In development", name: "placeholder", widget: "boolean", default: false, required: false, hint: "A stub that will be developed into the real item. Shown with an In development badge on the site."}
       - {label: "Allow Embedding", name: "allowEmbed", widget: "boolean", default: true, required: false}
       - {label: "Version", name: "version", widget: "hidden", default: "1.0.0"}
 
@@ -1042,6 +1072,7 @@ collections:
           - {label: "URL", name: "url", widget: "string", required: false, hint: "Author's website or profile URL"}
       - {label: "Author (legacy)", name: "author", widget: "string", required: false, hint: "Legacy single author. Use the Authors list above for new content."}
       - {label: "Published", name: "published", widget: "boolean", default: true}
+      - {label: "In development", name: "placeholder", widget: "boolean", default: false, required: false, hint: "A stub that will be developed into the real item. Shown with an In development badge on the site."}
       - {label: "Allow Embedding", name: "allowEmbed", widget: "boolean", default: true, required: false}
       - {label: "License", name: "license", widget: "select", required: false, default: "CC BY 4.0", options: ["CC BY 4.0", "CC BY-SA 4.0", "CC BY-NC 4.0", "CC BY-NC-SA 4.0", "CC BY-ND 4.0", "CC BY-NC-ND 4.0", "CC0 1.0", "All Rights Reserved"]}
       - {label: "AI Usage Licenses", name: "aiLicense", widget: "select", required: false, multiple: true, default: ["AIUL-WA"], options: ["AIUL-NA", "AIUL-NA-WR", "AIUL-NA-IM", "AIUL-NA-VD", "AIUL-NA-AU", "AIUL-NA-3D", "AIUL-NA-TR", "AIUL-NA-MX", "AIUL-NA-CO", "AIUL-WA", "AIUL-WA-WR", "AIUL-WA-IM", "AIUL-WA-VD", "AIUL-WA-AU", "AIUL-WA-3D", "AIUL-WA-TR", "AIUL-WA-MX", "AIUL-WA-CO", "AIUL-CD", "AIUL-CD-WR", "AIUL-CD-IM", "AIUL-CD-VD", "AIUL-CD-AU", "AIUL-CD-3D", "AIUL-CD-TR", "AIUL-CD-MX", "AIUL-CD-CO", "AIUL-TC", "AIUL-TC-WR", "AIUL-TC-IM", "AIUL-TC-VD", "AIUL-TC-AU", "AIUL-TC-3D", "AIUL-TC-TR", "AIUL-TC-MX", "AIUL-TC-CO", "AIUL-DP", "AIUL-DP-WR", "AIUL-DP-IM", "AIUL-DP-VD", "AIUL-DP-AU", "AIUL-DP-3D", "AIUL-DP-TR", "AIUL-DP-MX", "AIUL-DP-CO", "AIUL-IU", "AIUL-IU-WR", "AIUL-IU-IM", "AIUL-IU-VD", "AIUL-IU-AU", "AIUL-IU-3D", "AIUL-IU-TR", "AIUL-IU-MX", "AIUL-IU-CO"], hint: "Select one or more AI usage policies"}

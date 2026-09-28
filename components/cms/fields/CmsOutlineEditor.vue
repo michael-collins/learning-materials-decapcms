@@ -9,6 +9,7 @@
  * - Single-line items with inline content badge
  * - Clean hover actions
  */
+import type { CmsFieldDef } from '~/lib/cms/config-types'
 import {
   ListTree,
   Plus,
@@ -51,7 +52,10 @@ interface OutlineNode {
   title: string
   path?: string
   content?: string
+  version?: string
   icon?: string
+  /** Pathway outlines: Beginner | Intermediate | Advanced (untagged = every level) */
+  level?: string
   items?: OutlineNode[]
   imported?: boolean
   locked?: boolean
@@ -65,6 +69,7 @@ interface FlatItem {
   content: string
   version: string
   icon: string
+  level?: string
   depth: number
   imported?: boolean
   locked?: boolean
@@ -78,7 +83,15 @@ const props = defineProps<{
   modelValue: OutlineNode[] | undefined
   /** Sibling field values from the parent document (course, license, etc.) */
   parentData?: Record<string, any>
+  /** The field definition from config.yml (options: import_children, show_levels) */
+  field?: CmsFieldDef
 }>()
+
+/** Copy a linked lesson's items into the outline. Pathway outlines turn this off. */
+const autoImportChildren = props.field?.import_children !== false
+/** Show the level picker on each entry (pathway outlines). */
+const showLevels = props.field?.show_levels === true
+const LEVEL_OPTIONS = ['Beginner', 'Intermediate', 'Advanced'] as const
 
 const emit = defineEmits<{
   'update:modelValue': [value: OutlineNode[]]
@@ -116,12 +129,15 @@ function nestedToFlat(nodes: OutlineNode[], depth = 0, parentId?: string, markIm
       content: node.content || '',
       version: node.version || '',
       icon: node.icon || '',
+      level: node.level || '',
       depth,
     }
 
     // Auto-detect: lesson node with existing children but no importChildren flag
-    // (written by import script — treat its whole subtree as imported)
-    const isAutoLesson = !node.importChildren
+    // (written by import script — treat its whole subtree as imported).
+    // Off when this outline doesn't import lesson children (pathways).
+    const isAutoLesson = autoImportChildren
+      && !node.importChildren
       && !!node.content?.startsWith('lessons/')
       && Array.isArray(node.items)
       && node.items.length > 0
@@ -165,6 +181,7 @@ function flatToNested(items: FlatItem[]): OutlineNode[] {
     if (item.content) node.content = item.content
     if (item.version) node.version = item.version
     if (item.icon) node.icon = item.icon
+    if (item.level) node.level = item.level
     if (item.imported) node.imported = true
     if (item.locked) node.locked = true
     if (item.importChildren) node.importChildren = true
@@ -528,9 +545,11 @@ async function createAndInsertContent() {
   try {
     const slug = slugify(createForm.title)
 
-    // Build frontmatter — omit undefined/empty values
+    // Build frontmatter — omit undefined/empty values. Content created from an
+    // outline is a stub to develop later, so it starts as a placeholder.
     const frontmatter: Record<string, any> = {
       title: createForm.title.trim(),
+      slug,
     }
     if (createForm.description.trim()) frontmatter.description = createForm.description.trim()
     // Prefill from parent document context
@@ -540,8 +559,12 @@ async function createAndInsertContent() {
       if (pd.courses && Array.isArray(pd.courses) && pd.courses.length > 0) frontmatter.courses = pd.courses
       if (pd.license) frontmatter.license = pd.license
     }
-    // Date defaults to today
-    frontmatter.date = new Date().toISOString().slice(0, 10)
+    // Date defaults to today (noon UTC, so it shows the same day in every US time zone)
+    frontmatter.date = `${new Date().toISOString().slice(0, 10)}T12:00:00.000Z`
+    frontmatter.published = true
+    frontmatter.placeholder = true
+    frontmatter.version = '1.0.0'
+    frontmatter.versionStatus = 'latest'
 
     await saveNewContent({
       collection: createForm.type,
@@ -1278,7 +1301,7 @@ function selectContent(result: PickerResult) {
     emitUpdate()
 
     // Auto-import sub-items when linking a lesson
-    if (result.collection === 'lessons') {
+    if (result.collection === 'lessons' && autoImportChildren) {
       nextTick(() => importLessonChildren(itemId))
     }
   }
@@ -1926,6 +1949,21 @@ function closingRows(vIdx: number): { depth: number; afterId: string; realIndex:
         >
           v{{ item.version }}
         </span>
+
+        <!-- Level (pathway outlines): untagged entries apply at every level -->
+        <select
+          v-if="showLevels && item.depth > 0"
+          :value="item.level || ''"
+          class="shrink-0 mr-1 h-5 rounded border border-border bg-background px-1 text-[10px] font-medium text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          :class="item.level ? 'text-foreground border-primary/40' : ''"
+          :aria-label="`Level for ${item.title || 'this entry'}`"
+          title="Level this entry applies to"
+          @click.stop
+          @change="item.level = ($event.target as HTMLSelectElement).value; emitUpdate()"
+        >
+          <option value="">All levels</option>
+          <option v-for="lvl in LEVEL_OPTIONS" :key="lvl" :value="lvl">{{ lvl }}</option>
+        </select>
 
         <!-- Loading indicator while importing lesson sub-items -->
         <span

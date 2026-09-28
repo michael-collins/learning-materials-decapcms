@@ -13,6 +13,8 @@ const outlineLeaf = z.object({
   imported: z.boolean().optional(),
   locked: z.boolean().optional(),
   importChildren: z.boolean().optional(),
+  // Pathway outlines: the level this node belongs to (untagged = every level)
+  level: z.enum(['Beginner', 'Intermediate', 'Advanced']).optional(),
 })
 
 const outlineL3 = outlineLeaf.extend({
@@ -32,6 +34,11 @@ const authorEntrySchema = z.object({
   name: z.string(),
   url: z.string().optional(),
 })
+
+// An item that exists as a stub and is still being developed ("In development")
+const placeholder = z.boolean().optional()
+
+const versionStatus = z.enum(['latest', 'archived', 'deprecated']).optional()
 
 export default defineContentConfig({
   collections: {
@@ -56,6 +63,7 @@ export default defineContentConfig({
         version: z.string().optional(),
         versionStatus: z.enum(['latest', 'archived', 'deprecated']).optional(),
         publishEmbed: z.boolean().optional(),
+        placeholder,
         attachments: z.array(z.object({
           file: z.string().optional(),
           url: z.string().optional(),
@@ -85,6 +93,7 @@ export default defineContentConfig({
         version: z.string().optional(),
         versionStatus: z.enum(['latest', 'archived', 'deprecated']).optional(),
         publishEmbed: z.boolean().optional(),
+        placeholder,
         attachments: z.array(z.object({
           file: z.string().optional(),
           url: z.string().optional(),
@@ -119,6 +128,7 @@ export default defineContentConfig({
         version: z.string().optional(),
         versionStatus: z.enum(['latest', 'archived', 'deprecated']).optional(),
         publishEmbed: z.boolean().optional(),
+        placeholder,
         attachments: z.array(z.object({
           file: z.string().optional(),
           url: z.string().optional(),
@@ -164,6 +174,7 @@ export default defineContentConfig({
         version: z.string().optional(),
         versionStatus: z.enum(['latest', 'archived', 'deprecated']).optional(),
         publishEmbed: z.boolean().optional(),
+        placeholder,
         attachments: z.array(z.object({
           file: z.string().optional(),
           url: z.string().optional(),
@@ -205,6 +216,8 @@ export default defineContentConfig({
         published: z.boolean().optional(),
         oer: z.any().optional(),
         lessons: z.array(z.string()).optional(),
+        version: z.string().optional(),
+        versionStatus,
       })
     }),
     pathways: defineCollection({
@@ -219,9 +232,21 @@ export default defineContentConfig({
         description: z.string().optional(),
         difficulty: z.string().optional(),
         estimatedDuration: z.string().optional(),
+        // Legacy structure; pathways with an outline don't use it
         specializations: z.array(z.string()).optional(),
+        // Ordered route through the content: modules → items
+        outline: z.array(outlineNodeSchema).optional(),
+        // Levels this pathway is offered at; outline nodes can be level-tagged
+        levels: z.array(z.enum(['Beginner', 'Intermediate', 'Advanced'])).optional(),
         learningObjectives: z.array(z.string()).optional(),
-        prerequisites: z.array(z.string()).optional(),
+        // Typed references, e.g. { __typename: 'pathways', pathway: 'cgi-foundations' }
+        prerequisites: z.array(z.any()).optional(),
+        // Criteria for testing out of this pathway (by request to the instructor)
+        testOutCriteria: z.array(z.string()).optional(),
+        targetRole: z.string().optional(),
+        whoItsFor: z.string().optional(),
+        skills: z.array(z.string()).optional(),
+        tools: z.array(z.string()).optional(),
         tags: z.array(z.string()).optional(),
         image: z.string().optional(),
         imageAlt: z.string().optional(),
@@ -231,7 +256,10 @@ export default defineContentConfig({
         courses: z.union([z.string(), z.array(z.string())]).optional(),
         aiLicense: z.union([z.string(), z.array(z.string())]).optional(),
         published: z.boolean().optional(),
+        placeholder,
         oer: z.any().optional(),
+        version: z.string().optional(),
+        versionStatus,
       })
     }),
     lectures: defineCollection({
@@ -256,6 +284,7 @@ export default defineContentConfig({
         version: z.string().optional(),
         versionStatus: z.enum(['latest', 'archived', 'deprecated']).optional(),
         publishEmbed: z.boolean().optional(),
+        placeholder,
         attachments: z.array(z.object({
           file: z.string().optional(),
           url: z.string().optional(),
@@ -308,6 +337,7 @@ export default defineContentConfig({
         // Version control fields
         version: z.string().optional(),
         versionStatus: z.enum(['latest', 'archived', 'deprecated']).optional(),
+        placeholder,
       })
     }),
     rubrics: defineCollection({
