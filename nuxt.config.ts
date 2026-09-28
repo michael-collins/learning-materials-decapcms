@@ -121,6 +121,8 @@ export default defineNuxtConfig({
     '/pathways/fundamentals': { redirect: { to: '/pathways/cgi-foundations', statusCode: 301 }, prerender: false },
     '/specializations/fundamentals': { redirect: { to: '/pathways/cgi-foundations', statusCode: 301 }, prerender: false },
     '/specializations/cgi-foundations': { redirect: { to: '/pathways/cgi-foundations', statusCode: 301 }, prerender: false },
+    // Design workbench: the prototypes section starts at direction A
+    '/design/prototypes': { redirect: '/design/prototypes/a', prerender: false },
   },
 
   nitro: {
