@@ -56,6 +56,12 @@ export interface CmsFieldDef {
   types?: CmsListTypeDef[]
   /** Allow adding new items to list */
   allow_add?: boolean
+  /**
+   * Field within each list item holding a stable unique id.
+   * Marks the list as the editable item set of a data-file collection,
+   * and is the handle used for per-item routing and references.
+   */
+  identifier_field?: string
 
   // ─── Relation widget ──────────────────────────────
   /** Collection to reference */

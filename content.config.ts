@@ -310,16 +310,6 @@ export default defineContentConfig({
         versionStatus: z.enum(['latest', 'archived', 'deprecated']).optional(),
       })
     }),
-    docs: defineCollection({
-      type: 'page',
-      source: 'docs/**/*.md',
-      schema: z.object({
-        title: z.string(),
-        slug: z.string().optional(),
-        document: z.string().optional(),
-        published: z.boolean().optional(),
-      })
-    }),
     rubrics: defineCollection({
       type: 'page',
       source: 'rubrics/**/*.md',

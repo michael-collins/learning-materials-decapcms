@@ -609,7 +609,7 @@ async function handleDiscard() {
         <p class="mt-0.5 text-sm text-muted-foreground">
           This is a historical snapshot. Changes will be saved to the archived version file.
           <NuxtLink
-            :to="`/cms/${collectionName}/${slug}`"
+            :to="`/cms/${collectionName}/edit/${slug}`"
             class="text-primary underline underline-offset-2 hover:text-primary/80"
           >
             Edit latest version instead

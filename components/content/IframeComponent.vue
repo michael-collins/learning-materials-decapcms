@@ -18,13 +18,59 @@ const props = withDefaults(defineProps<Props>(), {
   height: '600'
 })
 
+function normalizeYouTubeUrl(input: string): string | null {
+  try {
+    const parsed = new URL(input)
+    const host = parsed.hostname.replace(/^www\./, '')
+
+    if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+      const list = parsed.searchParams.get('list')
+      const videoId = parsed.searchParams.get('v')
+
+      if (parsed.pathname.startsWith('/embed/videoseries') && list) {
+        return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}`
+      }
+
+      if (parsed.pathname.startsWith('/embed/')) {
+        return `https://www.youtube-nocookie.com${parsed.pathname}${parsed.search}`
+      }
+
+      if (videoId) {
+        const params = new URLSearchParams({ v: videoId })
+        if (list) params.set('list', list)
+        return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`
+      }
+
+      if (list) {
+        return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}`
+      }
+    }
+
+    if (host === 'youtu.be') {
+      const videoId = parsed.pathname.slice(1).split('/')[0]
+      if (videoId) return `https://www.youtube-nocookie.com/embed/${videoId}`
+    }
+  } catch {
+    // Ignore invalid URLs and let caller keep original value.
+  }
+
+  return null
+}
+
 // Detect if it's YouTube or Vimeo
 const isYouTube = computed(() => props.src.includes('youtube.com') || props.src.includes('youtu.be'))
 const isVimeo = computed(() => props.src.includes('vimeo.com'))
+const useUnifiedVideoComponent = computed(() => isYouTube.value)
 
 // Ensure proper embed URL format
 const embedUrl = computed(() => {
-  let url = props.src
+  let url = props.src?.trim() || ''
+  if (!url) return ''
+
+  if (isYouTube.value) {
+    const normalized = normalizeYouTubeUrl(url)
+    if (normalized) return normalized
+  }
   
   // Handle YouTube
   if (isYouTube.value) {
@@ -53,7 +99,18 @@ const { layoutClasses } = useMdcLayout(props)
 </script>
 
 <template>
-  <div class="iframe-container my-8 rounded-lg overflow-hidden border border-border bg-muted/30" :class="layoutClasses">
+  <VideoComponent
+    v-if="useUnifiedVideoComponent"
+    :src="src"
+    :title="title"
+    :caption="caption"
+    :credit="credit"
+    :credit-url="creditUrl"
+    :align="align"
+    :size="size"
+    :float="float"
+  />
+  <div v-else class="iframe-container my-8 rounded-lg overflow-hidden border border-border bg-muted/30" :class="layoutClasses">
     <iframe
       :src="embedUrl"
       :title="title"

@@ -31,7 +31,7 @@ definePageMeta({
 const route = useRoute()
 const collectionName = computed(() => route.params.collection as string)
 
-const { getCollection, config } = useCmsConfig()
+const { getCollection, config, status: configStatus } = useCmsConfig()
 const collection = computed(() => getCollection(collectionName.value))
 const isLocalBackend = computed(() => config.value?.localBackend ?? false)
 const showBatchPublish = ref(false)
@@ -178,7 +178,18 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="p-6 md:p-8">
+  <!-- Data-file collections (e.g. Resources) list the items inside their file -->
+  <CmsDataCollectionBrowser
+    v-if="collection?.isFileCollection"
+    :collection="collection"
+  />
+
+  <!-- Wait for the config before assuming this is a folder collection -->
+  <div v-else-if="configStatus === 'pending'" class="space-y-2 p-6 md:p-8">
+    <div v-for="i in 8" :key="i" class="h-14 animate-pulse rounded-md bg-muted" />
+  </div>
+
+  <div v-else class="p-6 md:p-8">
     <!-- Header -->
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
@@ -283,7 +294,7 @@ onUnmounted(() => {
       <NuxtLink
         v-for="item in items"
         :key="item.id"
-        :to="`/cms/${collectionName}/${item.slug}`"
+        :to="`/cms/${collectionName}/edit/${item.slug}`"
         custom
         v-slot="{ navigate }"
       >

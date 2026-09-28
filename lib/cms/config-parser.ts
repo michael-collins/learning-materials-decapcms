@@ -163,7 +163,7 @@ export function groupCollections(collections: CmsCollection[]): CollectionGroup[
   const curriculum = ['lessons', 'specializations', 'pathways']
   const publishing = ['books']
   const assessment = ['rubrics']
-  const other = ['docs', 'resources']
+  const other = ['resources']
 
   const contentGroup = collections.filter((c) => contentTypes.includes(c.name))
   const curriculumGroup = collections.filter((c) => curriculum.includes(c.name))

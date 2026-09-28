@@ -48,11 +48,11 @@ For this the project, you will design, model, texture, animate, and render a **
 \
 You will also critically reflect on your work and the project theme in a 150 word work statement. \
 \
-A successful project will demonstrate understanding and mastery of 3D tools and processes, application of [**formal design principles**](https://www.getty.edu/education/teachers/building_lessons/principles_design.pdf), attention to detail and composition, and lead to discussion about your work during a critique. 
+A successful project will demonstrate understanding and mastery of 3D tools and processes, application of [**formal design principles**](https://www.getty.edu/education/teachers/building_lessons/principles_design.pdf), attention to detail and composition, and lead to discussion about your work during a critique.
 
 ## Project Theme
 
-What will you make an animation about? What makes your animation interesting? Go through the concept development process to identify a theme for this project. A theme can be as simple as a single word or complex stories derived from personal experiences. Try to identify the most simple version of the story you are trying to tell. 
+What will you make an animation about? What makes your animation interesting? Go through the concept development process to identify a theme for this project. A theme can be as simple as a single word or complex stories derived from personal experiences. Try to identify the most simple version of the story you are trying to tell.
 
 ## Project format
 
@@ -66,7 +66,7 @@ Choose a format that you can reasonable accomplish within the timeframe of the p
   - VJ loops for live performances
   - Experimental or non-narrative content: [Examples on vimeo.com](https://vimeo.com/categories/experimental)
   - Scientific or data-driven simulations and visualizations
-- VFX/CFX Breakdown Reel 
+- VFX/CFX Breakdown Reel
 
 ## Constraints
 
@@ -86,7 +86,7 @@ Do not produce work that could be construed as ‘fan art’ for existing intell
      - Tutorial 2: [Storyboarding](https://www.youtube.com/watch?v=NPrkxj2MyZI)
    - Requirements:
      - Complete the storyboard template. Use as many pages as necessary. View tutorials if you are unsure how to do this.
-     - Upload storyboards to assignment dropbox 
+     - Upload storyboards to assignment dropbox
 
 ### Production
 
@@ -114,7 +114,7 @@ Do not produce work that could be construed as ‘fan art’ for existing intell
 5. **Editing and color grading**
    - Beginner level: Use Adobe AfterEffects to color grade the animation. **See 3D Scene Layout demo videos for the tutorial.**
    - Intermediate: You can use the built in Blender compositor (Blender Compositor: [tutorial](https://www.youtube.com/watch?v=1DHL3nCoIhk)).
-   - Expert: Use EXR format for rendering images. Grade and edit within DaVinci Resolve (EXR: [tutorial](https://www.youtube.com/watch?v=aJE7dmgOo6s)), (COLOR: [Grading tutorial](https://www.youtube.com/watch?v=1akgMT5us4Q)). 
+   - Expert: Use EXR format for rendering images. Grade and edit within DaVinci Resolve (EXR: [tutorial](https://www.youtube.com/watch?v=aJE7dmgOo6s)), (COLOR: [Grading tutorial](https://www.youtube.com/watch?v=1akgMT5us4Q)).
 
 ### Finish Production
 
@@ -126,7 +126,7 @@ Do not produce work that could be construed as ‘fan art’ for existing intell
      - Upload .mp4 video file in compressed H.264 format to [Vimeo.com](http://Vimeo.com)
    - `.txt` file containing
      - Link to [Vimeo.com](http://Vimeo.com) video (Do not use Youtube please)
-     - List feedback you received and changes you implemented since the preliminary submission. 
+     - List feedback you received and changes you implemented since the preliminary submission.
 
 ### Critique and feedback
 
@@ -135,7 +135,7 @@ Do not produce work that could be construed as ‘fan art’ for existing intell
 
 ## Tutorial
 
-::iframe-component{src="https://youtube.com/embed/videoseries?list=PL-V2nChTadrWRqmkePyLUhIndLHarj7H-" title="Project Tutorial"}
+::iframe-component{src="https://youtube.com/playlist?list=PL-V2nChTadrWRqmkePyLUhIndLHarj7H-&si=egqRZI3xCkeigzQx" title="Project Tutorial"}
 ::
 
 ## Grading Rubric

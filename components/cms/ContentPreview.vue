@@ -74,6 +74,46 @@ function safeEmbedUrl(input: string, allowedDomains: string[]): string | null {
   return null
 }
 
+/** Convert YouTube watch/playlist/embed URLs into iframe-safe embed URLs */
+function normalizeYouTubeEmbedUrl(input: string): string | null {
+  if (!input) return null
+  try {
+    const parsed = new URL(input)
+    const host = parsed.hostname.replace(/^www\./, '')
+
+    if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+      const v = parsed.searchParams.get('v')
+      const list = parsed.searchParams.get('list')
+
+      if (parsed.pathname.startsWith('/embed/videoseries') && list) {
+        return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}`
+      }
+
+      if (parsed.pathname.startsWith('/embed/')) {
+        return `https://www.youtube-nocookie.com${parsed.pathname}${parsed.search}`
+      }
+
+      if (v) {
+        const params = new URLSearchParams({ v })
+        if (list) params.set('list', list)
+        return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?${params.toString()}`
+      }
+
+      if (list) {
+        return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}`
+      }
+    }
+
+    if (host === 'youtu.be') {
+      const id = parsed.pathname.slice(1).split('/')[0]
+      if (id) return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`
+    }
+  } catch {
+    // Ignore invalid URLs.
+  }
+  return null
+}
+
 const invalidMsg = (text: string) =>
   `<div class="p-4 text-sm text-destructive flex items-center gap-2">
     <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -225,8 +265,9 @@ function renderMdcBlock(parsed: MdcParsed, refTracker: ReturnType<typeof createP
           const urlObj = new URL(raw)
           const host = urlObj.hostname.replace(/^www\./, '')
           let converted = raw
-          if ((host === 'youtube.com' || host === 'youtube-nocookie.com') && urlObj.searchParams.get('v')) {
-            converted = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(urlObj.searchParams.get('v')!)}`
+          const normalizedYouTube = normalizeYouTubeEmbedUrl(raw)
+          if (normalizedYouTube) {
+            converted = normalizedYouTube
           } else if (host === 'youtu.be') {
             const vid = urlObj.pathname.slice(1).split('/')[0]
             if (vid) converted = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}`
@@ -252,10 +293,14 @@ function renderMdcBlock(parsed: MdcParsed, refTracker: ReturnType<typeof createP
 
     case 'iframe-component': {
       // General-purpose iframe embed — any HTTPS URL
-      const src = (p.src || '').trim()
+      let src = (p.src || '').trim()
       const title = esc(p.title || 'Embed')
       const height = /^\d+$/.test(p.height || '') ? p.height : '500'
       if (!src) return wrapper('<div class="p-4 text-sm text-muted-foreground italic">No URL specified</div>', '🌐 Embed')
+
+      const normalizedYouTube = normalizeYouTubeEmbedUrl(src)
+      if (normalizedYouTube) src = normalizedYouTube
+
       let safeSrc: string | null = null
       try {
         const urlObj = new URL(src)

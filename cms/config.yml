@@ -1050,18 +1050,6 @@ collections:
       - {label: "Publish for Embed", name: "publishEmbed", widget: "boolean", default: true, required: false, hint: "Make this version available for embedding"}
       - {label: "Body", name: "body", widget: "markdown"}
 
-  - name: "docs"
-    label: "Documentation Pages"
-    folder: "content/docs"
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - {label: "Title", name: "title", widget: "string"}
-      - {label: "Description", name: "description", widget: "text", required: false}
-      - {label: "Slug", name: "slug", widget: "string"}
-      - {label: "Document Type", name: "document", widget: "string", default: "page"}
-      - {label: "Body", name: "body", widget: "markdown"}
-
   - name: "rubrics"
     label: "Assessment Rubrics"
     folder: "content/rubrics"
@@ -1091,7 +1079,9 @@ collections:
           - label: "Resources"
             name: "resources"
             widget: "list"
+            identifier_field: "id"
             fields:
+              - {label: "ID", name: "id", widget: "hidden"}
               - {label: "Name", name: "name", widget: "string"}
               - {label: "Description", name: "description", widget: "text", required: false}
               - {label: "Body", name: "body", widget: "text", required: false, hint: "Additional details"}

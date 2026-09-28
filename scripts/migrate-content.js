@@ -18,7 +18,7 @@ const __dirname = path.dirname(__filename);
 const CONFIG = {
   sourceRepo: '/Users/msc227/Documents/repos/3d-pathways-nuxt',
   targetRepo: '/Users/msc227/Documents/repos/open-curriculum/oerschema/learning-materials-decapcms',
-  collections: ['exercises', 'projects', 'specializations', 'pathways', 'lectures', 'docs'],
+  collections: ['exercises', 'projects', 'specializations', 'pathways', 'lectures'],
   dryRun: process.argv.includes('--dry-run'),
   verbose: process.argv.includes('--verbose'),
 };

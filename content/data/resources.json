@@ -1,6 +1,7 @@
 {
   "resources": [
     {
+      "id": "zeitguised",
       "name": "Zeitguised",
       "description": "",
       "body": "",
@@ -10,6 +11,7 @@
       "alt": "Zeitguised"
     },
     {
+      "id": "al-and-al",
       "name": "Al and Al",
       "description": "",
       "body": "",
@@ -19,6 +21,7 @@
       "alt": "Al and Al"
     },
     {
+      "id": "albert-omoss",
       "name": "Albert Omoss",
       "description": "",
       "body": "",
@@ -28,6 +31,7 @@
       "alt": "Albert Omoss"
     },
     {
+      "id": "alex-mcleod",
       "name": "Alex McLeod",
       "description": "",
       "body": "",
@@ -37,6 +41,7 @@
       "alt": "Alex McLeod"
     },
     {
+      "id": "barry-doupe",
       "name": "Barry Doupe",
       "description": "",
       "body": "",
@@ -46,6 +51,7 @@
       "alt": "Barry Doupe"
     },
     {
+      "id": "claudia-hart",
       "name": "Claudia Hart",
       "description": "",
       "body": "",
@@ -55,6 +61,7 @@
       "alt": "Claudia Hart"
     },
     {
+      "id": "chris-landreth",
       "name": "Chris Landreth",
       "description": "",
       "body": "",
@@ -67,6 +74,7 @@
       "alt": "Chris Landreth"
     },
     {
+      "id": "cool-3d-world",
       "name": "Cool 3D World",
       "description": "",
       "body": "",
@@ -76,6 +84,7 @@
       "alt": "Cool 3D World"
     },
     {
+      "id": "dave-fothergill",
       "name": "Dave Fothergill",
       "description": "",
       "body": "",
@@ -85,6 +94,7 @@
       "alt": "Dave Fothergill"
     },
     {
+      "id": "dave-stewart",
       "name": "Dave Stewart",
       "description": "",
       "body": "",
@@ -94,6 +104,7 @@
       "alt": "Dave Stewart"
     },
     {
+      "id": "eva-papamargariti",
       "name": "Eva Papamargariti",
       "description": "",
       "body": "",
@@ -103,6 +114,7 @@
       "alt": "Eva Papamargariti"
     },
     {
+      "id": "filip-tarczewski",
       "name": "Filip Tarczewski",
       "description": "",
       "body": "",
@@ -112,6 +124,7 @@
       "alt": "Filip Tarczewski"
     },
     {
+      "id": "geoffrey-lillemon",
       "name": "Geoffrey Lillemon",
       "description": "",
       "body": "",
@@ -121,6 +134,7 @@
       "alt": "Geoffrey Lillemon"
     },
     {
+      "id": "jacolby-satterwhite",
       "name": "Jacolby Satterwhite",
       "description": "",
       "body": "",
@@ -130,6 +144,7 @@
       "alt": "Jacolby Satterwhite"
     },
     {
+      "id": "jesse-kanda",
       "name": "Jesse Kanda",
       "description": "",
       "body": "",
@@ -139,6 +154,7 @@
       "alt": "Jesse Kanda"
     },
     {
+      "id": "john-butler",
       "name": "John Butler",
       "description": "",
       "body": "",
@@ -148,6 +164,7 @@
       "alt": "John Butler"
     },
     {
+      "id": "jonathan-monaghan",
       "name": "Jonathan Monaghan",
       "description": "",
       "body": "",
@@ -157,6 +174,7 @@
       "alt": "Jonathan Monaghan"
     },
     {
+      "id": "jun-seo-hahm",
       "name": "Jun Seo Hahm",
       "description": "",
       "body": "",
@@ -166,6 +184,7 @@
       "alt": "Jun Seo Hahm"
     },
     {
+      "id": "kouhei-nakama",
       "name": "Kouhei Nakama",
       "description": "",
       "body": "",
@@ -175,6 +194,7 @@
       "alt": "Kouhei Nakama"
     },
     {
+      "id": "luyang",
       "name": "LuYang",
       "description": "",
       "body": "",
@@ -184,6 +204,7 @@
       "alt": "LuYang"
     },
     {
+      "id": "mike-pelletier",
       "name": "Mike Pelletier",
       "description": "",
       "body": "",
@@ -193,6 +214,7 @@
       "alt": "Mike Pelletier"
     },
     {
+      "id": "rick-silva",
       "name": "Rick Silva",
       "description": "",
       "body": "",
@@ -202,6 +224,7 @@
       "alt": "Rick Silva"
     },
     {
+      "id": "m-plummer-fernandez",
       "name": "M_Plummer-Fernández",
       "description": "",
       "body": "",
@@ -211,6 +234,7 @@
       "alt": "M_Plummer-Fernández"
     },
     {
+      "id": "cc0-textures",
       "name": "CC0 Textures",
       "description": "",
       "body": "",
@@ -222,6 +246,7 @@
       "alt": "CC0 Textures"
     },
     {
+      "id": "freepbr-com",
       "name": "FreePBR.com",
       "description": "",
       "body": "",
@@ -233,6 +258,7 @@
       "alt": "FreePBR.com"
     },
     {
+      "id": "cg-bookcase",
       "name": "CG Bookcase",
       "description": "",
       "body": "",
@@ -244,6 +270,7 @@
       "alt": "CG Bookcase"
     },
     {
+      "id": "3d-textures",
       "name": "3D Textures",
       "description": "",
       "body": "",
@@ -255,6 +282,7 @@
       "alt": "3D Textures"
     },
     {
+      "id": "textures-com",
       "name": "Textures.com",
       "description": "",
       "body": "",
@@ -266,6 +294,7 @@
       "alt": "Textures.com"
     },
     {
+      "id": "hdri-environment-textures",
       "name": "HDRI environment textures",
       "description": "",
       "body": "",
@@ -278,6 +307,7 @@
       "alt": "HDRI environment textures"
     },
     {
+      "id": "physically-based",
       "name": "Physically Based",
       "description": "A database of physically based values for CG artists",
       "body": "",
@@ -289,6 +319,7 @@
       "alt": "Physically Based"
     },
     {
+      "id": "7-tips-to-make-a-more-realistic-rendering",
       "name": "7 Tips to Make a More Realistic Rendering",
       "description": "Rendering guide",
       "body": "",
@@ -300,6 +331,7 @@
       "alt": "7 Tips to Make a More Realistic Rendering"
     },
     {
+      "id": "flavourcel-animation-collective",
       "name": "Flavourcel Animation Collective",
       "description": "",
       "body": "",
@@ -309,6 +341,7 @@
       "alt": "Flavourcel Animation Collective"
     },
     {
+      "id": "universal-everything",
       "name": "Universal Everything",
       "description": "A collective of media artists, experience designers and future makers.",
       "body": "",

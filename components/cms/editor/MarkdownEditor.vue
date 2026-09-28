@@ -354,12 +354,38 @@ const previewHtml = computed(() => {
       }
 
       if (compType === 'iframe-component' && props.src) {
-        const src = String(props.src).replace(/"/g, '&quot;')
+        let src = String(props.src)
+        try {
+          const parsed = new URL(src)
+          const host = parsed.hostname.replace(/^www\./, '')
+          if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+            const v = parsed.searchParams.get('v')
+            const list = parsed.searchParams.get('list')
+            if (parsed.pathname.startsWith('/embed/videoseries') && list) {
+              src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}`
+            } else if (parsed.pathname.startsWith('/embed/')) {
+              src = `https://www.youtube-nocookie.com${parsed.pathname}${parsed.search}`
+            } else if (v) {
+              const params = new URLSearchParams({ v })
+              if (list) params.set('list', list)
+              src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v)}?${params.toString()}`
+            } else if (list) {
+              src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}`
+            }
+          }
+          if (host === 'youtu.be') {
+            const id = parsed.pathname.slice(1).split('/')[0]
+            if (id) src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`
+          }
+        } catch {
+          // Keep original src when not a URL.
+        }
+        const safeSrc = src.replace(/"/g, '&quot;')
         const title = String(props.title || 'Embed').replace(/</g, '&lt;')
         const height = String(props.height || '300')
         return `<div class="mdc-preview-block my-4 rounded-lg border overflow-hidden">
           <div class="bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground border-b">🌐 ${title}</div>
-          <iframe src="${src}" title="${title}" style="width:100%;height:${height}px;border:none;" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
+          <iframe src="${safeSrc}" title="${title}" style="width:100%;height:${height}px;border:none;" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
           ${captionHtml}
         </div>`
       }
