@@ -8,10 +8,17 @@
       aria-label="View OER Schema structured data for this page"
       type="button"
     >
-      <img 
-        :src="logoUrl"
+      <!-- Both logos render; CSS shows the one for the current theme -->
+      <img
+        src="https://cdn.jsdelivr.net/gh/open-curriculum/oerschema@master/public/oerschema-logo-black.png"
         alt="OER Schema"
-        class="h-6 w-auto"
+        class="h-6 w-auto dark:hidden"
+        @error="handleImageError"
+      />
+      <img
+        src="https://cdn.jsdelivr.net/gh/open-curriculum/oerschema@master/public/oerschema-logo-white.png"
+        alt="OER Schema"
+        class="hidden h-6 w-auto dark:block"
         @error="handleImageError"
       />
       <span class="sr-only">Open OER Schema data modal</span>
@@ -20,14 +27,6 @@
 </template>
 
 <script setup lang="ts">
-const { isDark } = useTheme();
-
-const logoUrl = computed(() => {
-  return isDark.value
-    ? 'https://cdn.jsdelivr.net/gh/open-curriculum/oerschema@master/public/oerschema-logo-white.png'
-    : 'https://cdn.jsdelivr.net/gh/open-curriculum/oerschema@master/public/oerschema-logo-black.png';
-});
-
 const emit = defineEmits<{
   openObjects: []
 }>();

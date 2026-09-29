@@ -9,7 +9,7 @@ import Button from '~/components/ui/button/Button.vue'
 defineProps<{ title: string, description?: string }>()
 
 const route = useRoute()
-const { isDark, toggleTheme } = useTheme()
+const { toggleTheme } = useTheme()
 
 const sections = [
   { label: 'Overview', to: '/design' },
@@ -35,13 +35,13 @@ useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
           <h1 class="text-4xl font-bold tracking-tight">{{ title }}</h1>
           <p v-if="description" class="mt-3 max-w-2xl text-lg text-muted-foreground">{{ description }}</p>
         </div>
-        <ClientOnly>
-          <Button variant="outline" size="sm" @click="toggleTheme">
-            <Sun v-if="isDark" class="h-4 w-4" />
-            <Moon v-else class="h-4 w-4" />
-            {{ isDark ? 'Light' : 'Dark' }} mode
-          </Button>
-        </ClientOnly>
+        <!-- CSS picks icon and label from the .dark class, so SSR and client match -->
+        <Button variant="outline" size="sm" @click="toggleTheme">
+          <Sun class="hidden h-4 w-4 dark:block" aria-hidden="true" />
+          <Moon class="h-4 w-4 dark:hidden" aria-hidden="true" />
+          <span class="dark:hidden">Dark mode</span>
+          <span class="hidden dark:inline">Light mode</span>
+        </Button>
       </div>
       <nav class="mt-6 flex flex-wrap gap-1" aria-label="Design system sections">
         <NuxtLink

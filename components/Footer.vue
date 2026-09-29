@@ -4,7 +4,7 @@ import Button from '~/components/ui/button/Button.vue'
 import AIChatInterface from '~/components/AIChatInterface.vue'
 
 const currentYear = new Date().getFullYear()
-const { isDark, toggleTheme } = useTheme()
+const { toggleTheme } = useTheme()
 const { isOpen: chatOpen } = useChatState()
 </script>
 
@@ -49,14 +49,17 @@ const { isOpen: chatOpen } = useChatState()
           <Github class="h-5 w-5" />
         </Button>
         <div class="ml-2 pl-2 border-l">
+          <!-- Both icons render; CSS shows the right one from the .dark class,
+               so server and client markup match (no hydration mismatch) -->
           <Button
               variant="ghost"
               size="icon"
               @click="toggleTheme"
-              :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
             >
-              <Sun v-if="isDark" class="h-5 w-5" />
-              <Moon v-else class="h-5 w-5" />
+              <Sun class="hidden h-5 w-5 dark:block" aria-hidden="true" />
+              <Moon class="h-5 w-5 dark:hidden" aria-hidden="true" />
+              <span class="sr-only dark:hidden">Switch to dark mode</span>
+              <span class="sr-only hidden dark:inline">Switch to light mode</span>
           </Button>
         </div>
       </div>
