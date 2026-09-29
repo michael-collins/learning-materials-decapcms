@@ -212,7 +212,7 @@
       "title": "What is design?",
       "type": "lessons",
       "description": "",
-      "searchText": "what is design? specialization: design-thinking\n\nin this lesson you will learn about how design thinking, systems thinking, and critical thinking play important roles in the process of design and the complex implications that design has for the world. the double diamond design process will be introduced and will be applied to projects in later lessons. you will have a daily design journal activity that spans two weeks, culminating in a personal reflection writing. podcasts have been selected that talk about des",
+      "searchText": "what is design? in this lesson you will learn about how design thinking, systems thinking, and critical thinking play important roles in the process of design and the complex implications that design has for the world. the double diamond design process will be introduced and will be applied to projects in later lessons. you will have a daily design journal activity that spans two weeks, culminating in a personal reflection writing. podcasts have been selected that talk about design issues from a range of perspe",
       "tags": [],
       "difficulty": "",
       "duration": "",
@@ -231,7 +231,7 @@
       "title": "Visual and interaction design",
       "type": "lessons",
       "description": "",
-      "searchText": "visual and interaction design specialization: design-thinking\n\nin this lesson you will learn about design topics that expand your understanding of the visual and conceptual nature of design.\n\nyou will put the double diamond design process into practice to produce the first course project, where you will conduct design thinking exercises and build an interactive mobile application prototype. you will also finish the journal activity, continue _design and truth_ book chapter reading assignments, and have a chance to listen to ",
+      "searchText": "visual and interaction design in this lesson you will learn about design topics that expand your understanding of the visual and conceptual nature of design.\n\nyou will put the double diamond design process into practice to produce the first course project, where you will conduct design thinking exercises and build an interactive mobile application prototype. you will also finish the journal activity, continue _design and truth_ book chapter reading assignments, and have a chance to listen to some more design podcasts.\n",
       "tags": [],
       "difficulty": "",
       "duration": "",
@@ -250,7 +250,7 @@
       "title": "Storytelling",
       "type": "lessons",
       "description": "",
-      "searchText": "storytelling specialization: design-thinking\n\nwe are surrounded by stories. these stories affect our attitudes, beliefs, and form our entire perception of reality. historically, stories are how humans have transferred knowledge from generation to generation. everything a designer does will be in support of telling stories and by extension, shape the world we inhabit.\n\n> storytelling has a long history as a mechanism of knowledge transfer and can be considered a rapid immersion in an experience: one cannot ex",
+      "searchText": "storytelling we are surrounded by stories. these stories affect our attitudes, beliefs, and form our entire perception of reality. historically, stories are how humans have transferred knowledge from generation to generation. everything a designer does will be in support of telling stories and by extension, shape the world we inhabit.\n\n> storytelling has a long history as a mechanism of knowledge transfer and can be considered a rapid immersion in an experience: one cannot experience time travel, but one can",
       "tags": [],
       "difficulty": "",
       "duration": "",
@@ -269,7 +269,7 @@
       "title": "Open design",
       "type": "lessons",
       "description": "",
-      "searchText": "open design specialization: design-thinking\n\n![excerpt from book, open design now](/uploads/dmd100/open-design-img@2x.jpg)\n\nin this lesson, you will be learning about **open design**, a paradigm where design operates in a transparent, self-initiated, and collaborative environment.\n\nyou will continue to practice the double diamond design process by creating your third course project, where you will generate a physical prototype based on some common open design principles. you will also continue reading and r",
+      "searchText": "open design ![excerpt from book, open design now](/uploads/dmd100/open-design-img@2x.jpg)\n\nin this lesson, you will be learning about **open design**, a paradigm where design operates in a transparent, self-initiated, and collaborative environment.\n\nyou will continue to practice the double diamond design process by creating your third course project, where you will generate a physical prototype based on some common open design principles. you will also continue reading and responding to the writing prompts ",
       "tags": [],
       "difficulty": "",
       "duration": "",
@@ -288,7 +288,7 @@
       "title": "Self design",
       "type": "lessons",
       "description": "",
-      "searchText": "self design specialization: design-thinking\n\nin this short lesson, you will complete a pathway design activity to help you start thinking strategically about your future learning and career goals. you will also read and submit a reflection of the final chapter of design and truth by robert grudin.\n",
+      "searchText": "self design in this short lesson, you will complete a pathway design activity to help you start thinking strategically about your future learning and career goals. you will also read and submit a reflection of the final chapter of design and truth by robert grudin.\n",
       "tags": [],
       "difficulty": "",
       "duration": "",
@@ -7131,6 +7131,6 @@
       "pathways": 14,
       "specializations": 36
     },
-    "buildDate": "2026-09-28T22:14:56.115Z"
+    "buildDate": "2026-09-29T01:31:21.098Z"
   }
 }
