@@ -45,9 +45,20 @@ const {
   sortBy,
   sortDir,
   sortableFields,
+  viewFilters,
+  viewFilter,
+  filterCounts,
   status,
   refresh,
 } = useCmsContent(collectionName)
+
+// A filter with an empty pattern ("All") is active when nothing else is chosen
+function isActiveFilter(f: { label: string, pattern: string | boolean }) {
+  return viewFilter.value === f.label || (!viewFilter.value && f.pattern === '')
+}
+function selectFilter(f: { label: string, pattern: string | boolean }) {
+  viewFilter.value = f.pattern === '' ? null : f.label
+}
 
 // Toggle sort direction or change sort field
 function toggleSort(field: string) {
@@ -76,6 +87,16 @@ function formatDate(date: string | undefined): string {
 // ─── Version dropdown state ─────────────────────────────
 const router = useRouter()
 const { getToken, restoreSession } = useCmsAuth()
+
+// Keep the view filter in the URL (?view=Published) so it survives opening an
+// item and coming back, and can be linked to
+watch(() => route.query.view, (v) => {
+  viewFilter.value = typeof v === 'string' ? v : null
+}, { immediate: true })
+watch(viewFilter, (v) => {
+  if ((route.query.view ?? null) === v) return
+  router.replace({ query: { ...route.query, view: v || undefined } })
+})
 
 /** Which item's version dropdown is currently open (by slug) */
 const openVersionDropdown = ref<string | null>(null)
@@ -265,6 +286,25 @@ onUnmounted(() => {
       </div>
     </div>
 
+    <!-- View filters (config.yml view_filters) -->
+    <div v-if="viewFilters.length" class="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Filter items">
+      <span class="text-xs text-muted-foreground">Show:</span>
+      <button
+        v-for="f in viewFilters"
+        :key="f.label"
+        type="button"
+        :aria-pressed="isActiveFilter(f)"
+        :class="[
+          'flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors',
+          isActiveFilter(f) ? 'border-primary bg-primary/10 text-primary' : 'hover:bg-accent'
+        ]"
+        @click="selectFilter(f)"
+      >
+        {{ f.label }}
+        <span class="rounded bg-muted px-1 text-[10px] tabular-nums text-muted-foreground">{{ filterCounts[f.label] ?? 0 }}</span>
+      </button>
+    </div>
+
     <!-- Loading -->
     <div v-if="status === 'pending'" class="space-y-2">
       <div v-for="i in 8" :key="i" class="h-14 animate-pulse rounded-md bg-muted" />
@@ -277,10 +317,10 @@ onUnmounted(() => {
     >
       <FileText class="mb-3 h-10 w-10 text-muted-foreground/50" />
       <p class="text-sm text-muted-foreground">
-        {{ search ? 'No items match your search.' : 'No items in this collection yet.' }}
+        {{ search ? 'No items match your search.' : viewFilter ? `No ${viewFilter.toLowerCase()} items.` : 'No items in this collection yet.' }}
       </p>
       <NuxtLink
-        v-if="!search"
+        v-if="!search && !viewFilter"
         :to="`/cms/${collectionName}/new`"
         class="mt-3 flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"
       >
@@ -320,6 +360,13 @@ onUnmounted(() => {
               >
                 Draft
               </span>
+              <span
+                v-if="(item.published ?? item.meta?.published) === false"
+                class="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
+              >
+                Unpublished
+              </span>
+              <InDevelopmentBadge v-if="item.placeholder ?? item.meta?.placeholder" />
               <span
                 v-if="item.version"
                 class="relative shrink-0"
