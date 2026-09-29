@@ -263,9 +263,10 @@ const filteredSidebarTree = computed(() =>
       </div>
     </aside>
 
-    <!-- Main content area -->
+    <!-- Main content area. overflow-x-clip (not overflow-auto) so the header
+         sticks while the window scrolls (see layouts/docs.vue) -->
     <div :class="[
-      'flex-1 overflow-auto flex flex-col',
+      'flex-1 min-w-0 overflow-x-clip flex flex-col',
       !isMobile && !isDesktopCollapsed && 'md:ml-72'
     ]">
       <!-- Header -->

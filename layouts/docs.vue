@@ -477,9 +477,11 @@ onUnmounted(() => {
       </div>
     </aside>
 
-    <!-- Main content -->
+    <!-- Main content. overflow-x-clip (not overflow-auto) keeps wide content
+         from widening the page without making this a scroll container, so
+         the header and page sidebars can stick while the window scrolls. -->
     <div :class="[
-      'flex-1 overflow-auto flex flex-col',
+      'flex-1 min-w-0 overflow-x-clip flex flex-col',
       // Add left margin on desktop when sidebar is visible
       !isMobile && !isDesktopCollapsed && 'md:ml-64'
     ]">
