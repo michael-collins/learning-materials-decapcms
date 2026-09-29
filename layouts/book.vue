@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { BookOpen, ChevronRight, ChevronDown, ChevronLeft, PanelLeft, Menu, X, Search, Sun, Moon } from 'lucide-vue-next'
-import { useWindowSize } from '@vueuse/core'
+import { useMounted, useWindowSize } from '@vueuse/core'
 import Button from '~/components/ui/button/Button.vue'
 import type { SidebarNode } from '~/composables/useBookOutline'
 import { useBookTheme } from '~/composables/useBookTheme'
@@ -11,7 +11,10 @@ const { toggleTheme } = useTheme()
 const { width } = useWindowSize()
 const isMobileMenuOpen = ref(false)
 const sidebarRef = ref<HTMLElement | null>(null)
-const isMobile = computed(() => width.value < 768)
+// Mobile (< 768px) only once mounted: the server can't know the width, so
+// the first render in the browser has to match its desktop layout
+const mounted = useMounted()
+const isMobile = computed(() => mounted.value && width.value < 768)
 const isDesktopCollapsed = ref(false)
 
 // Detect OS for keyboard shortcuts

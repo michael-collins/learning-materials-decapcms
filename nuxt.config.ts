@@ -126,6 +126,9 @@ export default defineNuxtConfig({
     // Pathway pages render per request so ?version=<x> (archived snapshots)
     // is honored; Netlify serves a prerendered page without its query string.
     '/pathways': { prerender: true },
+    // The index's data too: '/pathways/**' would leave it to the function,
+    // and the page can't hydrate until it arrives
+    '/pathways/_payload.json': { prerender: true },
     '/pathways/**': { prerender: false },
     '/embed/pathways/**': { prerender: false },
   },

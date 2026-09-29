@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { BookOpen, GraduationCap, PanelLeft, ChevronRight, Menu, X, ClipboardCheck, Compass, Library, AlertCircle, Info, Wrench, Search } from 'lucide-vue-next'
-import { useWindowSize } from '@vueuse/core'
+import { useMounted, useWindowSize } from '@vueuse/core'
 import Button from '~/components/ui/button/Button.vue'
 import SidebarFooter from '~/components/ui/sidebar/SidebarFooter.vue'
 import Breadcrumb from '~/components/ui/breadcrumb/Breadcrumb.vue'
@@ -22,8 +22,11 @@ const { width } = useWindowSize()
 const isMobileMenuOpen = ref(false)
 const sidebarRef = ref<HTMLElement | null>(null)
 
-// Determine if we're on mobile (< 768px)
-const isMobile = computed(() => width.value < 768)
+// Mobile (< 768px) only once mounted: the server can't know the width, so
+// the first render in the browser has to match its desktop layout. (The
+// ?version= badges below wait for mount for the same reason.)
+const mounted = useMounted()
+const isMobile = computed(() => mounted.value && width.value < 768)
 
 // Desktop sidebar collapsed state (ignored on mobile)
 const isDesktopCollapsed = ref(false)
@@ -522,7 +525,8 @@ onUnmounted(() => {
               </Breadcrumb>
               
               <!-- Version badge -->
-              <TooltipProvider v-if="isContentDetailPage && route.query.version" :delay-duration="300">
+              <!-- After mount: a prerendered page can't know the ?version= it is opened with -->
+              <TooltipProvider v-if="mounted && isContentDetailPage && route.query.version" :delay-duration="300">
                 <Tooltip>
                   <TooltipTrigger as-child>
                     <a 
@@ -558,7 +562,7 @@ onUnmounted(() => {
       <div 
         class="container max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 flex justify-end"
       >
-        <Popover v-if="isContentDetailPage && route.query.version">
+        <Popover v-if="mounted && isContentDetailPage && route.query.version">
           <PopoverTrigger
             :class="[
               'inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-all duration-200 cursor-pointer',
