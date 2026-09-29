@@ -6,6 +6,7 @@ import BreadcrumbLink from '~/components/ui/breadcrumb/BreadcrumbLink.vue'
 import BreadcrumbSeparator from '~/components/ui/breadcrumb/BreadcrumbSeparator.vue'
 import { Download, ExternalLink, FileText, FileArchive, File, Copy, Check, ChevronDown, Pencil, Share2, X } from 'lucide-vue-next'
 import Button from '~/components/ui/button/Button.vue'
+import { formatDate } from '~/lib/utils'
 import Card from '~/components/ui/card/Card.vue'
 import CardContent from '~/components/ui/card/CardContent.vue'
 import CardHeader from '~/components/ui/card/CardHeader.vue'
@@ -82,14 +83,6 @@ const { toggle: toggleBodyOverflow } = useBodyOverflow()
 // Content references / citations system
 const { references: contentRefs, hasReferences, addReference, clearReferences } = useContentReferences()
 provide('contentReferences', { references: contentRefs, hasReferences, addReference, clearReferences })
-
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  })
-}
 
 const getFileIcon = (filename: string) => {
   const ext = filename.split('.').pop()?.toLowerCase()
