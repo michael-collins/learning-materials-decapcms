@@ -21,6 +21,7 @@ authorUrl: https://michaelcollins.xyz
 license: 'CC BY 4.0'
 version: '1.0.0'
 versionStatus: 'latest'
+placeholder: true
 ---
 
 Strengthen design skills through drawing exercises and concept development, learning how to translate ideas from 2D sketches into 3D models.

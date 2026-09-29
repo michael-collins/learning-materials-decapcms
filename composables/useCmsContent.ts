@@ -4,7 +4,7 @@
  * Wraps Nuxt Content's queryCollection with CMS-specific utilities
  * like sorting, filtering, and search that align with CMS config.
  */
-import type { CmsCollection } from '~/lib/cms/config-types'
+import type { CmsCollection, CmsViewFilter } from '~/lib/cms/config-types'
 
 export interface CmsContentItem {
   id: string
@@ -44,9 +44,33 @@ export function useCmsContent(
   const sortBy = ref(options.sortBy ?? 'title')
   const sortDir = ref<'asc' | 'desc'>(options.sortDir ?? 'asc')
   const search = ref(options.search ?? '')
+  /** Label of the active view filter from config.yml; null shows everything */
+  const viewFilter = ref<string | null>(null)
 
   // Get the collection config
   const collection = computed(() => getCollection(name.value))
+
+  // ─── View filters (config.yml `view_filters`, Decap semantics) ─────────
+  const viewFilters = computed<CmsViewFilter[]>(() => (collection.value as any)?.view_filters ?? [])
+
+  /** A field's value on an item: frontmatter, then `meta` (undeclared keys), then the field's default. */
+  function fieldValue(item: CmsContentItem, field: string): any {
+    const value = item[field] ?? item.meta?.[field]
+    if (value !== undefined && value !== null) return value
+    return (collection.value as any)?.fields?.find((f: any) => f.name === field)?.default
+  }
+
+  /** Booleans compare; strings are regular expressions; an empty pattern matches everything. */
+  function matchesFilter(item: CmsContentItem, filter: CmsViewFilter): boolean {
+    const value = fieldValue(item, filter.field)
+    if (typeof filter.pattern === 'boolean') return Boolean(value) === filter.pattern
+    if (filter.pattern === '' || filter.pattern == null) return true
+    try {
+      return new RegExp(String(filter.pattern)).test(String(value ?? ''))
+    } catch {
+      return String(value ?? '') === String(filter.pattern)
+    }
+  }
 
   // Fetch all items for a collection
   const {
@@ -90,12 +114,23 @@ export function useCmsContent(
     }
   }
 
+  // Latest items only: exclude version files (e.g. /tutorials/foo/v/0.9.0)
+  const latestItems = computed(() =>
+    (allItems.value ?? []).filter((item) => !/\/v\/[^/]+$/.test(item.path))
+  )
+
+  /** How many items each view filter matches (ignoring search) */
+  const filterCounts = computed<Record<string, number>>(() =>
+    Object.fromEntries(viewFilters.value.map(f => [f.label, latestItems.value.filter(i => matchesFilter(i, f)).length]))
+  )
+
   // Filtered + sorted + paginated items
   const filteredItems = computed(() => {
-    let items = allItems.value ?? []
+    let items = latestItems.value
 
-    // Exclude version files (e.g. /tutorials/foo/v/0.9.0)
-    items = items.filter((item) => !/\/v\/[^/]+$/.test(item.path))
+    // View filter
+    const active = viewFilters.value.find(f => f.label === viewFilter.value)
+    if (active) items = items.filter((item) => matchesFilter(item, active))
 
     // Search filter
     if (search.value) {
@@ -128,7 +163,7 @@ export function useCmsContent(
   })
 
   // Reset page when filters change
-  watch([search, sortBy, sortDir], () => {
+  watch([search, sortBy, sortDir, viewFilter], () => {
     page.value = 1
   })
 
@@ -163,6 +198,9 @@ export function useCmsContent(
     sortDir,
     search,
     sortableFields,
+    viewFilters,
+    viewFilter,
+    filterCounts,
 
     // Actions
     refresh,

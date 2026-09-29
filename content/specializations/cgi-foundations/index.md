@@ -32,11 +32,11 @@ lessons:
   - lighting-principles
   - camera-composition
   - rendering-techniques
-published: true
+published: false
 allowEmbed: true
 license: CC BY 4.0
 version: '1.0.0'
-versionStatus: latest
+versionStatus: deprecated
 author: Michael Collins
 authorUrl: https://michaelcollins.xyz
 ---

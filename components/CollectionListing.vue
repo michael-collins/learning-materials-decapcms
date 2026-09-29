@@ -33,7 +33,14 @@ interface CollectionItem {
   path?: string
   slug?: string
   previewable?: boolean
+  published?: boolean
+  placeholder?: boolean
+  meta?: Record<string, any>
 }
+
+// Frontmatter keys a collection doesn't declare live under `meta`
+const isPublished = (item: CollectionItem) => (item.published ?? item.meta?.published) !== false
+const isPlaceholder = (item: CollectionItem) => Boolean(item.placeholder ?? item.meta?.placeholder)
 
 function resolveAuthorLabel(item: CollectionItem): string {
   if (item.authors && item.authors.length > 0) return item.authors.map(a => a.name).join(', ')
@@ -115,17 +122,20 @@ const collapsedGroups = ref<Set<string>>(new Set())
 const getItemPath = (item: CollectionItem) =>
   item._path || item.path || `/articles/${item.slug}` || '#'
 
+// Unpublished items stay out of public listings (the CMS lists them separately)
+const visibleItems = computed(() => props.items.filter(isPublished))
+
 // ── Filter option lists ──────────────────────────────────────────────────────
 const authors = computed(() => {
   const set = new Set<string>()
-  props.items.forEach(item => { const l = resolveAuthorLabel(item); if (l) set.add(l) })
+  visibleItems.value.forEach(item => { const l = resolveAuthorLabel(item); if (l) set.add(l) })
   return Array.from(set).sort()
 })
 
 const difficultyOrder = ['Beginner', 'Intermediate', 'Advanced']
 const difficulties = computed(() => {
   const set = new Set<string>()
-  props.items.forEach(item => { if (item.difficulty) set.add(item.difficulty) })
+  visibleItems.value.forEach(item => { if (item.difficulty) set.add(item.difficulty) })
   return Array.from(set).sort((a, b) => {
     const ai = difficultyOrder.indexOf(a), bi = difficultyOrder.indexOf(b)
     if (ai !== -1 && bi !== -1) return ai - bi
@@ -135,23 +145,23 @@ const difficulties = computed(() => {
 
 const courses = computed(() => {
   const set = new Set<string>()
-  props.items.forEach(item => resolveCourses(item).forEach(c => set.add(c)))
+  visibleItems.value.forEach(item => resolveCourses(item).forEach(c => set.add(c)))
   return Array.from(set).sort()
 })
 
 const allTags = computed(() => {
   const set = new Set<string>()
-  props.items.forEach(item => item.tags?.forEach(t => set.add(t)))
+  visibleItems.value.forEach(item => item.tags?.forEach(t => set.add(t)))
   return Array.from(set).sort()
 })
 
-const hasAnyAuthor     = computed(() => props.items.some(i => (i.authors && i.authors.length > 0) || i.author))
-const hasAnyImage      = computed(() => props.items.some(i => i.image))
-const hasAnyDifficulty = computed(() => props.items.some(i => i.difficulty))
-const hasAnyTags       = computed(() => props.items.some(i => i.tags && i.tags.length > 0))
-const hasAnyCourse          = computed(() => props.items.some(i => resolveCourses(i).length > 0))
-const hasAnySpecialization  = computed(() => props.items.some(i => !!i.specialization))
-const hasAnyDate            = computed(() => props.items.some(i => i.date))
+const hasAnyAuthor     = computed(() => visibleItems.value.some(i => (i.authors && i.authors.length > 0) || i.author))
+const hasAnyImage      = computed(() => visibleItems.value.some(i => i.image))
+const hasAnyDifficulty = computed(() => visibleItems.value.some(i => i.difficulty))
+const hasAnyTags       = computed(() => visibleItems.value.some(i => i.tags && i.tags.length > 0))
+const hasAnyCourse          = computed(() => visibleItems.value.some(i => resolveCourses(i).length > 0))
+const hasAnySpecialization  = computed(() => visibleItems.value.some(i => !!i.specialization))
+const hasAnyDate            = computed(() => visibleItems.value.some(i => i.date))
 
 // ── Column management ────────────────────────────────────────────────────────
 type ColumnKey = 'image' | 'title' | 'tags' | 'difficulty' | 'author' | 'course' | 'date'
@@ -226,7 +236,7 @@ function sortItems(items: CollectionItem[]): CollectionItem[] {
 
 // ── Filtering + sorting ──────────────────────────────────────────────────────
 const filteredItems = computed(() => {
-  let f = props.items
+  let f = visibleItems.value
 
   if (selectedAuthor.value)     f = f.filter(i => resolveAuthorLabel(i) === selectedAuthor.value)
   if (selectedDifficulty.value) f = f.filter(i => i.difficulty === selectedDifficulty.value)
@@ -474,7 +484,7 @@ watch([groupBy, searchQuery, selectedAuthor, selectedDifficulty, selectedCourse,
             @click="chip.remove()">
             {{ chip.label }} <X class="h-3 w-3" />
           </button>
-          <span class="text-xs text-muted-foreground">{{ filteredItems.length }} of {{ items.length }} results</span>
+          <span class="text-xs text-muted-foreground">{{ filteredItems.length }} of {{ visibleItems.length }} results</span>
         </div>
       </div>
     </div>
@@ -575,6 +585,7 @@ watch([groupBy, searchQuery, selectedAuthor, selectedDifficulty, selectedCourse,
                           {{ item.title }}
                           <ChevronRight class="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                         </NuxtLink>
+                        <InDevelopmentBadge v-if="isPlaceholder(item)" class="ml-2 align-middle" />
                         <p v-if="item.description" class="text-sm text-muted-foreground mt-1 line-clamp-2">{{ item.description }}</p>
                       </div>
                       <button v-if="canPreview(item)" type="button"
@@ -703,6 +714,7 @@ watch([groupBy, searchQuery, selectedAuthor, selectedDifficulty, selectedCourse,
                       {{ item.title }}
                       <ChevronRight class="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                     </NuxtLink>
+                    <InDevelopmentBadge v-if="isPlaceholder(item)" class="ml-2 align-middle" />
                     <p v-if="item.description" class="text-sm text-muted-foreground mt-1 line-clamp-2">{{ item.description }}</p>
                   </div>
                   <button v-if="canPreview(item)" type="button"

@@ -98,8 +98,36 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@100;200;300;400;500;600&display=swap' }
-      ]
+      ],
+      script: [
+        {
+          // Apply the saved theme before first paint so prerendered pages don't
+          // flash light. Mirrors useTheme() (vueuse useColorMode): key
+          // 'vueuse-color-scheme', values auto | light | dark. CMS and embed
+          // pages (e.g. inside Canvas) stay light, as before.
+          innerHTML: `(function(){try{var p=location.pathname;if(/^\\/(embed|cms)(\\/|$)/.test(p)||/[?&]embed=true/.test(location.search))return;var s=localStorage.getItem('vueuse-color-scheme')||'auto',d=s==='dark'||(s==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches),c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d)}catch(e){}})()`,
+          tagPosition: 'head',
+        },
+      ],
     }
+  },
+
+  // Retired duplicates of the CGI Foundations pathway. Their files stay on
+  // disk (unpublished) for version history; visitors land on the pathway.
+  // prerender: false stops the crawler saving a meta-refresh page that would
+  // shadow the real redirect on Netlify. Embed URLs are left alone so any
+  // existing embeds keep working.
+  routeRules: {
+    '/pathways/fundamentals': { redirect: { to: '/pathways/cgi-foundations', statusCode: 301 }, prerender: false },
+    '/specializations/fundamentals': { redirect: { to: '/pathways/cgi-foundations', statusCode: 301 }, prerender: false },
+    '/specializations/cgi-foundations': { redirect: { to: '/pathways/cgi-foundations', statusCode: 301 }, prerender: false },
+    // Design workbench: the prototypes section starts at direction A
+    '/design/prototypes': { redirect: '/design/prototypes/a', prerender: false },
+    // Pathway pages render per request so ?version=<x> (archived snapshots)
+    // is honored; Netlify serves a prerendered page without its query string.
+    '/pathways': { prerender: true },
+    '/pathways/**': { prerender: false },
+    '/embed/pathways/**': { prerender: false },
   },
 
   nitro: {

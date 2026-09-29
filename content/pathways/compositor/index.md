@@ -7,7 +7,6 @@ description: Master the art and technique of digital compositing for film and vi
 difficulty: Intermediate
 estimatedDuration: 14 weeks
 specializations:
-  - cgi-foundations
   - compositing
 learningObjectives:
   - Integrate CGI elements with live-action footage seamlessly
@@ -17,8 +16,8 @@ learningObjectives:
   - Understand compositing workflows and node-based systems
   - Deliver final outputs to professional specifications
 prerequisites:
-  - Basic understanding of images and color
-  - Fundamental computer skills
+  - __typename: pathways
+    pathway: cgi-foundations
 tags:
   - Compositing
   - Post-production
@@ -33,6 +32,7 @@ version: '1.0.0'
 versionStatus: latest
 author: Michael Collins
 authorUrl: https://michaelcollins.xyz
+placeholder: true
 ---
 
 This streamlined pathway focuses specifically on digital compositing skills, providing students with the technical and artistic abilities needed to work in post-production facilities. Students will learn to combine multiple elements into final, polished images for film, television, and digital media.

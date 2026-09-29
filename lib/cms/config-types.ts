@@ -63,6 +63,12 @@ export interface CmsFieldDef {
    */
   identifier_field?: string
 
+  // ─── Outline widget (list fields named `outline`) ──
+  /** Copy a linked lesson's items into the outline (default true). Pathways turn this off. */
+  import_children?: boolean
+  /** Let each entry be tagged Beginner / Intermediate / Advanced. */
+  show_levels?: boolean
+
   // ─── Relation widget ──────────────────────────────
   /** Collection to reference */
   collection?: string

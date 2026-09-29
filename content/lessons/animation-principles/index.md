@@ -21,6 +21,7 @@ authorUrl: https://michaelcollins.xyz
 license: 'CC BY 4.0'
 version: '1.0.0'
 versionStatus: 'latest'
+placeholder: true
 ---
 
 Master the fundamental principles of animation that bring characters and objects to life through believable movement and performance.

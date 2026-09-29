@@ -22,6 +22,7 @@ authorUrl: https://michaelcollins.xyz
 license: 'CC BY 4.0'
 version: '1.0.0'
 versionStatus: 'latest'
+placeholder: true
 ---
 
 Learn the unique requirements and best practices for creating augmented and virtual reality experiences that are comfortable and engaging.

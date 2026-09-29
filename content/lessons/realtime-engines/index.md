@@ -22,6 +22,7 @@ authorUrl: https://michaelcollins.xyz
 license: 'CC BY 4.0'
 version: '1.0.0'
 versionStatus: 'latest'
+placeholder: true
 ---
 
 Gain proficiency in game engines, learning how to import assets, configure materials, and build interactive real-time experiences.

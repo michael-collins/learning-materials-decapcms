@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* `dark:` utilities follow the .dark class that the theme toggle (useTheme)
+   puts on <html>, matching the color tokens below. Tailwind v4's default is
+   prefers-color-scheme, which ignored the toggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Twitter Theme - Light Mode */
   --color-background: oklch(1.0000 0 0);
@@ -73,12 +78,15 @@
     overflow-y: auto !important;
   }
   
+  /* The html element scrolls. clip rather than hidden (and y visible):
+     hidden would turn overflow-y to auto and make the body a scroll
+     container that never scrolls, which stops position: sticky working */
   body {
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
-    overflow-x: hidden;
-    overflow-y: auto !important;
+    overflow-x: clip;
+    overflow-y: visible !important;
     display: block !important;
   }
   

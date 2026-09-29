@@ -26,7 +26,7 @@ const alignmentClass = computed(() => {
 
 <template>
   <figure :class="['mdc-figure', alignmentClass]">
-    <ContentSlot />
+    <MDCSlot />
     <figcaption v-if="caption" class="mdc-figure-caption">
       {{ caption }}
     </figcaption>

@@ -2,6 +2,7 @@
 import { promises as fs } from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { parse as parseYaml } from 'yaml'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -15,6 +16,8 @@ function safeStringArray(value: unknown): string[] {
 
 interface ContentItem {
   _path: string
+  /** Collection folder the file came from (lessons, pathways, …) */
+  _collection: string
   title: string
   type?: string
   description?: string
@@ -32,13 +35,17 @@ interface ContentItem {
   version?: string
   versionStatus?: string
   rubric?: string
+  placeholder?: boolean
   body?: string
 }
 
 interface SearchIndexItem {
   id: string
   title: string
+  /** Collection name (lessons, pathways, …): what search and the palette filter on */
   type: string
+  /** OER Schema type from frontmatter (oer:Course, …), when set */
+  oerType?: string
   description: string
   searchText: string
   tags: string[]
@@ -52,6 +59,7 @@ interface SearchIndexItem {
   version: string
   versionStatus: string
   rubric: string
+  placeholder: boolean
 }
 
 interface ConceptData {
@@ -125,133 +133,58 @@ function buildSynonymMap(): Record<string, string[]> {
 async function loadAllContent(): Promise<ContentItem[]> {
   const contentDir = path.join(__dirname, '../content')
   const allContent: ContentItem[] = []
-  
+  const failures: string[] = []
+
   const contentTypes = [
-    'lessons', 'exercises', 'projects', 'lectures', 
+    'lessons', 'exercises', 'projects', 'lectures',
     'articles', 'tutorials', 'pathways', 'specializations'
   ]
-  
+
   for (const contentType of contentTypes) {
     const typeDir = path.join(contentDir, contentType)
+    let items: string[]
     try {
-      const items = await fs.readdir(typeDir)
-      
-      for (const item of items) {
-        const itemPath = path.join(typeDir, item, 'index.md')
-        try {
-          const content = await fs.readFile(itemPath, 'utf-8')
-          
-          // Extract frontmatter (simple YAML parsing)
-          const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/)
-          if (!frontmatterMatch) continue
-          
-          const frontmatter = parseFrontmatter(frontmatterMatch[1])
-          const body = content.replace(/^---\n[\s\S]*?\n---\n/, '').substring(0, 1000)
-          
-          allContent.push({
-            _path: `/${contentType}/${item}`,
-            body,
-            ...frontmatter
-          })
-        } catch (err) {
-          // Skip files that don't exist
-        }
+      items = await fs.readdir(typeDir)
+    } catch {
+      continue // Skip directories that don't exist
+    }
+
+    for (const item of items) {
+      const itemPath = path.join(typeDir, item, 'index.md')
+      let content: string
+      try {
+        content = await fs.readFile(itemPath, 'utf-8')
+      } catch {
+        continue // Not a content folder
       }
-    } catch (err) {
-      // Skip directories that don't exist
+
+      const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/)
+      if (!frontmatterMatch) continue
+
+      let frontmatter: Record<string, any>
+      try {
+        frontmatter = parseYaml(frontmatterMatch[1]!) ?? {}
+      } catch (err: any) {
+        failures.push(`${contentType}/${item}: ${String(err?.message ?? err).split('\n')[0]}`)
+        continue
+      }
+
+      const body = content.replace(/^---\n[\s\S]*?\n---\n/, '').substring(0, 1000)
+      allContent.push({
+        ...frontmatter,
+        _path: `/${contentType}/${item}`,
+        _collection: contentType,
+        body,
+      } as ContentItem)
     }
   }
-  
+
+  if (failures.length > 0) {
+    console.warn(`⚠️  Skipped ${failures.length} file(s) with invalid frontmatter:`)
+    for (const f of failures) console.warn(`   - ${f}`)
+  }
+
   return allContent
-}
-
-// Simple YAML frontmatter parser
-function parseFrontmatter(yaml: string): Partial<ContentItem> {
-  const result: any = {}
-  const lines = yaml.split('\n')
-  let currentKey = ''
-  let currentArray: string[] = []
-  let inArray = false
-  let skipNestedArrayObjects = false
-  
-  for (const line of lines) {
-    const trimmed = line.trim()
-    if (!trimmed || trimmed.startsWith('#')) continue
-    
-    // Detect indentation level - skip nested properties in array objects
-    const indentation = line.match(/^\s*/)?.[0].length || 0
-    
-    // Array item
-    if (trimmed.startsWith('- ')) {
-      if (inArray) {
-        // This is an array item - if it has a key:value after the dash, it's an object array
-        const afterDash = trimmed.substring(2).trim()
-        if (afterDash.includes(':')) {
-          // Array of objects - we'll skip nested properties
-          skipNestedArrayObjects = true
-          currentArray.push(afterDash)
-        } else {
-          // Array of strings
-          skipNestedArrayObjects = false
-          currentArray.push(afterDash)
-        }
-      }
-      continue
-    }
-    
-    // Skip nested properties within array objects (indented more than the array itself)
-    if (skipNestedArrayObjects && indentation > 2) {
-      continue
-    }
-    
-    // Key-value pair
-    const colonIndex = trimmed.indexOf(':')
-    if (colonIndex > 0) {
-      // Save previous array
-      if (inArray && currentKey && indentation <= 0) {
-        result[currentKey] = currentArray
-        currentArray = []
-        inArray = false
-        skipNestedArrayObjects = false
-      }
-      
-      const key = trimmed.substring(0, colonIndex).trim()
-      const value = trimmed.substring(colonIndex + 1).trim()
-      
-      if (!value && indentation === 0) {
-        // Start of array or object at root level
-        currentKey = key
-        inArray = true
-      } else if (indentation === 0) {
-        // Only process root-level key-value pairs
-        result[key] = parseValue(value)
-      }
-    }
-  }
-  
-  // Save last array
-  if (inArray && currentKey) {
-    result[currentKey] = currentArray
-  }
-  
-  return result
-}
-
-function parseValue(value: string): any {
-  // Remove quotes
-  if ((value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))) {
-    return value.slice(1, -1)
-  }
-  
-  // Boolean
-  if (value === 'true') return true
-  if (value === 'false') return false
-  
-  // Number
-  if (!isNaN(Number(value))) return Number(value)
-  
-  return value
 }
 
 // Build the semantic index
@@ -277,7 +210,7 @@ async function buildSemanticIndex(): Promise<void> {
     ].join(' ')
     
     const concepts = extractConcepts(textForConcepts)
-    const type = item.type || item._path.split('/')[1]
+    const type = item._collection
     
     // Track content types
     contentTypes[type] = (contentTypes[type] || 0) + 1
@@ -327,12 +260,11 @@ async function buildSemanticIndex(): Promise<void> {
   const searchIndex: SearchIndexItem[] = allContent
     .filter(item => item.published !== false)
     .map(item => {
-      const type = item.type || item._path.split('/')[1] || 'unknown'
-      
       return {
         id: item._path,
         title: item.title || '',
-        type,
+        type: item._collection,
+        ...(item.type ? { oerType: item.type } : {}),
         description: item.description || '',
         searchText: [
           item.title,
@@ -351,7 +283,8 @@ async function buildSemanticIndex(): Promise<void> {
         published: item.published !== false,
         version: item.version || '',
         versionStatus: item.versionStatus || 'latest',
-        rubric: item.rubric || ''
+        rubric: item.rubric || '',
+        placeholder: item.placeholder === true
       }
     })
   

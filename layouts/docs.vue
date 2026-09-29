@@ -56,12 +56,14 @@ const isContentDetailPage = computed(() => {
   // Need at least 2 segments: <collection>/<slug>
   // Exclude CMS and tools routes which aren't versioned content
   if (pathParts.length < 2) return false
-  if (pathParts[0] === 'cms' || pathParts[0] === 'tools' || pathParts[0] === 'embed') return false
+  if (['cms', 'tools', 'embed', 'design'].includes(pathParts[0]!)) return false
   return true
 })
 
 // Fetch all versions and latest version
 const fetchLatestVersion = async () => {
+  // Only content pages have versions (/design, /tools… aren't collections)
+  if (!isContentDetailPage.value) return
   if (!route.query.version) {
     // If no version param, fetch current page version
     await fetchCurrentPageVersion()
@@ -254,7 +256,7 @@ const navigationGroups = [
     label: 'Tools',
     icon: Wrench,
     items: [
-      { title: 'Outline Builder', path: '/tools/outline-builder' },
+      { title: 'Design system', path: '/design' },
       { title: 'Guides', path: '/tools/guides' },
     ]
   }
@@ -475,9 +477,11 @@ onUnmounted(() => {
       </div>
     </aside>
 
-    <!-- Main content -->
+    <!-- Main content. overflow-x-clip (not overflow-auto) keeps wide content
+         from widening the page without making this a scroll container, so
+         the header and page sidebars can stick while the window scrolls. -->
     <div :class="[
-      'flex-1 overflow-auto flex flex-col',
+      'flex-1 min-w-0 overflow-x-clip flex flex-col',
       // Add left margin on desktop when sidebar is visible
       !isMobile && !isDesktopCollapsed && 'md:ml-64'
     ]">

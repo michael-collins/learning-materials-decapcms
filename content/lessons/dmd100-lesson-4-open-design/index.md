@@ -96,8 +96,6 @@ outline:
         path: deliver-open-design
         content: projects/dmd100-lesson-4-open-design-deliver-open-design
 ---
-specialization: design-thinking
-
 ![Excerpt from book, Open Design Now](/uploads/dmd100/open-design-img@2x.jpg)
 
 In this lesson, you will be learning about **open design**, a paradigm where design operates in a transparent, self-initiated, and collaborative environment.

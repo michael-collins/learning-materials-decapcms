@@ -173,65 +173,46 @@ const { layoutClasses } = useMdcLayout(props)
 function selectPlaylistVideo(videoId: string) {
   selectedVideoId.value = videoId
 }
+
+// The playlist as ItemVideoList shows it; a playlist-only URL starts at the first video
+const playlistItems = computed(() => (playlistData.value?.items ?? []).map(item => ({
+  id: item.id,
+  title: item.title,
+  credit: item.channelTitle,
+  thumbnail: item.thumbnail,
+})))
+const activeIndex = computed(() => Math.max(0, playlistItems.value.findIndex(item => item.id === activeVideoId.value)))
 </script>
 
 <template>
   <div class="video-wrapper my-8" :class="layoutClasses">
-    <div
-      v-if="embedUrl"
-      class="grid gap-4"
-      :class="hasPlaylistSidebar ? 'md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : 'grid-cols-1'"
-    >
-      <div class="relative w-full overflow-hidden rounded-lg" style="padding-top: 56.25%;">
-        <iframe
-          :src="embedUrl"
-          :title="title"
-          class="absolute top-0 left-0 w-full h-full border-0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
+    <!-- A container, so the playlist goes beside the player only when this
+         block is wide enough, not whenever the window is -->
+    <div v-if="embedUrl" class="@container">
+      <div
+        class="not-prose grid gap-4"
+        :class="hasPlaylistSidebar ? '@3xl:grid-cols-[minmax(0,1fr)_20rem]' : 'grid-cols-1'"
+      >
+        <div class="relative w-full overflow-hidden rounded-lg" style="padding-top: 56.25%;">
+          <iframe
+            :src="embedUrl"
+            :title="title"
+            class="absolute top-0 left-0 w-full h-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          />
+        </div>
+
+        <ItemVideoList
+          v-if="hasPlaylistSidebar"
+          :title="playlistData?.title"
+          :items="playlistItems"
+          :active="activeIndex"
+          :loading="playlistLoading"
+          :error="playlistError"
+          @select="i => selectPlaylistVideo(playlistItems[i]!.id)"
         />
       </div>
-
-      <aside
-        v-if="hasPlaylistSidebar"
-        class="max-h-[60vh] overflow-hidden rounded-lg border border-border bg-card"
-        aria-label="YouTube playlist"
-      >
-        <div class="border-b border-border px-3 py-2 text-sm font-semibold text-foreground">
-          {{ playlistData?.title || 'Playlist' }}
-        </div>
-
-        <div v-if="playlistLoading" class="px-3 py-4 text-sm text-muted-foreground">
-          Loading playlist...
-        </div>
-
-        <div v-else-if="playlistError" class="px-3 py-4 text-sm text-muted-foreground">
-          {{ playlistError }}
-        </div>
-
-        <ol v-else class="max-h-[calc(60vh-42px)] overflow-auto">
-          <li v-for="item in playlistData?.items || []" :key="item.id" class="border-b border-border/70 last:border-b-0">
-            <button
-              type="button"
-              class="flex w-full items-start gap-3 px-3 py-2 text-left hover:bg-muted/50"
-              :class="activeVideoId === item.id ? 'bg-muted/70' : ''"
-              @click="selectPlaylistVideo(item.id)"
-            >
-              <img
-                v-if="item.thumbnail"
-                :src="item.thumbnail"
-                :alt="item.title"
-                class="h-12 w-20 shrink-0 rounded object-cover"
-                loading="lazy"
-              >
-              <div class="min-w-0">
-                <p class="line-clamp-2 text-xs font-medium text-foreground">{{ item.title }}</p>
-                <p v-if="item.channelTitle" class="mt-1 truncate text-[11px] text-muted-foreground">{{ item.channelTitle }}</p>
-              </div>
-            </button>
-          </li>
-        </ol>
-      </aside>
     </div>
     <div v-else class="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-center text-sm text-destructive">
       Invalid or missing video URL

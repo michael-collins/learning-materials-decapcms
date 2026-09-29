@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, nextTick, onMounted, watch } from 'vue'
+import { ref, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { Bot, Send, Sparkles, Trash2, Maximize2, Minimize2, Settings, Download, ChevronDown, Check, FileText, MoreVertical, X, Copy, RefreshCw } from 'lucide-vue-next'
 import { Dialog, DialogContentFullscreen, DialogContentPopover, DialogTitle, DialogDescription, DialogClose } from '~/components/ui/dialog'
 import Popover from '~/components/ui/popover/Popover.vue'
@@ -304,66 +304,67 @@ watch(currentMode, () => {
   critiqueFocus.value = null
 })
 
+// Close dropdown when clicking outside
+const handleClickOutside = (event: MouseEvent) => {
+  const target = event.target as HTMLElement
+  if (!target.closest('.mode-dropdown')) {
+    isModeDropdownOpen.value = false
+  }
+}
+
+// Close dropdown on Escape key
+const handleKeyDown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') {
+    // First priority: close settings dialog if open
+    if (settingsOpen.value) {
+      event.preventDefault()
+      event.stopPropagation()
+      settingsOpen.value = false
+    }
+    // Second priority: close mode dropdown if open
+    else if (isModeDropdownOpen.value) {
+      event.preventDefault()
+      event.stopPropagation()
+      isModeDropdownOpen.value = false
+    }
+    // Third priority: exit fullscreen if in fullscreen mode
+    else if (isFullscreen.value) {
+      event.preventDefault()
+      event.stopPropagation()
+      isFullscreen.value = false
+    }
+    // Otherwise, allow default behavior (close entire dialog)
+  }
+}
+
+// Check mobile viewport on resize
+const handleResize = () => {
+  checkMobileViewport()
+}
+
 // Load search index when component mounts
 onMounted(async () => {
+  // Added before the await so an unmount while the index loads can't leave them attached
+  document.addEventListener('click', handleClickOutside)
+  document.addEventListener('keydown', handleKeyDown)
+  window.addEventListener('resize', handleResize)
+
   try {
     await loadIndex()
     loadMode() // Load saved chat mode
-    
+
     // Initial mobile check
     checkMobileViewport()
-    
-    // Close dropdown when clicking outside
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as HTMLElement
-      if (!target.closest('.mode-dropdown')) {
-        isModeDropdownOpen.value = false
-      }
-    }
-    
-    // Close dropdown on Escape key
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        // First priority: close settings dialog if open
-        if (settingsOpen.value) {
-          event.preventDefault()
-          event.stopPropagation()
-          settingsOpen.value = false
-        }
-        // Second priority: close mode dropdown if open
-        else if (isModeDropdownOpen.value) {
-          event.preventDefault()
-          event.stopPropagation()
-          isModeDropdownOpen.value = false
-        }
-        // Third priority: exit fullscreen if in fullscreen mode
-        else if (isFullscreen.value) {
-          event.preventDefault()
-          event.stopPropagation()
-          isFullscreen.value = false
-        }
-        // Otherwise, allow default behavior (close entire dialog)
-      }
-    }
-    
-    // Check mobile viewport on resize
-    const handleResize = () => {
-      checkMobileViewport()
-    }
-    
-    document.addEventListener('click', handleClickOutside)
-    document.addEventListener('keydown', handleKeyDown)
-    window.addEventListener('resize', handleResize)
-    
-    // Cleanup on unmount
-    onUnmounted(() => {
-      document.removeEventListener('click', handleClickOutside)
-      document.removeEventListener('keydown', handleKeyDown)
-      window.removeEventListener('resize', handleResize)
-    })
   } catch (error) {
     console.error('Failed to load search index:', error)
   }
+})
+
+// Cleanup on unmount
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside)
+  document.removeEventListener('keydown', handleKeyDown)
+  window.removeEventListener('resize', handleResize)
 })
 
 function buildContextResponse(query: string, results: any[]): string {

@@ -16,39 +16,21 @@ learningObjectives:
   - Develop efficient modeling techniques
 items: []
 outline:
-  - title: 'Unit 1: Modeling, Texturing, Lighting, and Rendering'
-    path: u
+  - title: Lecture
+    path: lecture
     items:
-      - title: 'Lesson 1: Modeling'
-        path: lectures
-        items:
-          - title: Introduction to Modeling
-            path: introduction-to-modeling
-            content: lectures/introduction-to-modeling
-          - title: Modeling the Airline Chair
-            path: modeling-the-airline-chair
-            content: exercises/modeling-the-airline-chair
-          - title: Introduction to Texturing
-            path: introduction-to-texturing
-            content: lectures/introduction-to-texturing
-  - title: 'Lesson 2: Texturing'
+      - title: Introduction to Modeling
+        path: introduction-to-modeling
+        content: lectures/introduction-to-modeling
+  - title: Exercises
     path: exercises
     items:
-      - title: 'Introduction to Cameras, Lighting, and Rendering'
-        path: introduction-to-cameras-lighting-and-rendering
-        content: lectures/introduction-to-cameras-lighting-and-rendering
-      - title: Texturing the Airline Chair
-        path: texturing-the-airline-chair
-        content: exercises/texturing-the-airline-chair
-      - title: Lighting and Rendering the Airline Chair
-        path: lighting-and-rendering-the-airline-chair
-        content: exercises/lighting-and-rendering-the-airline-chair
-  - title: Project
-    path: project
-    items:
-      - title: You don't see that everyday objects
-        path: you-dont-see-that-everyday-objects
-        content: projects/you-dont-see-that-everyday-objects
+      - title: Modeling the Airline Chair
+        path: modeling-the-airline-chair
+        content: exercises/modeling-the-airline-chair
+      - title: Modeling a room
+        path: modeling-a-room
+        content: exercises/modeling-a-room
 prerequisites: []
 tags: []
 author: Michael Collins
@@ -60,5 +42,6 @@ aiLicense:
 version: 1.0.1
 versionStatus: latest
 publishEmbed: true
+placeholder: true
 ---
 Learn the core principles and techniques of 3D modeling, focusing on polygon modeling methods that form the foundation for all 3D content creation.

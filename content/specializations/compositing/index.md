@@ -1,7 +1,6 @@
 ---
-title: |
+title: Compositing
 date: 2026-01-12T12:00:00.000Z
-  Compositing
 slug: compositing
 type: oer:InstructionalPattern
 whoItsFor: null

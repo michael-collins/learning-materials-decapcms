@@ -4,7 +4,7 @@ date: 2026-01-12T12:00:00.000Z
 slug: fundamentals
 type: 'oer:Course'
 description: The essentials.
-published: true
+published: false
 allowEmbed: true
 oer:
   '@context': 'https://oerschema.org/'
@@ -21,7 +21,7 @@ oer:
   license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 course:
 version: '1.0.0'
-versionStatus: latest
+versionStatus: deprecated
 author: Michael Collins
 authorUrl: https://michaelcollins.xyz
 license: CC BY 4.0

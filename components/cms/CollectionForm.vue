@@ -157,12 +157,23 @@ const showVersionActions = computed(() => {
   return props.collection.fields?.some((f: any) => f.name === 'version') ?? false
 })
 
+/**
+ * Frontmatter to save. The file's existing keys come first, so keys this form
+ * doesn't declare (date, version, specialization, …) survive a save and keep
+ * their order; the form's values then override. New items (including
+ * duplicates, which pass the source's frontmatter in) start from the form only.
+ */
+function buildFrontmatter(): Record<string, any> {
+  const source: Record<string, any> = props.isNew ? {} : (props.initialData ?? {})
+  const { body: _body, ...existing } = source
+  return { ...existing, ...formData }
+}
+
 function handleSubmit(publishMode?: 'draft' | 'direct') {
   if (!validate()) return
   showSaveDropdown.value = false
 
-  // Merge form data with hidden field values
-  const frontmatter = { ...formData }
+  const frontmatter = buildFrontmatter()
 
   emit('submit', {
     frontmatter,
@@ -175,7 +186,7 @@ function handlePublish(publishMode?: 'draft' | 'direct') {
   if (!validate()) return
   showPublishDropdown.value = false
 
-  const frontmatter = { ...formData }
+  const frontmatter = buildFrontmatter()
 
   emit('publish', {
     frontmatter,
@@ -189,7 +200,7 @@ function handleCreateVersion(type: 'save' | 'publish') {
   showLocalSaveDropdown.value = false
   showPublishDropdown.value = false
 
-  const frontmatter = { ...formData }
+  const frontmatter = buildFrontmatter()
   emit('create-version', {
     type,
     frontmatter,

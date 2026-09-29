@@ -7,7 +7,7 @@ import type { SidebarNode } from '~/composables/useBookOutline'
 import { useBookTheme } from '~/composables/useBookTheme'
 
 const route = useRoute()
-const { isDark: isCurrentDark, toggleTheme } = useTheme()
+const { toggleTheme } = useTheme()
 const { width } = useWindowSize()
 const isMobileMenuOpen = ref(false)
 const sidebarRef = ref<HTMLElement | null>(null)
@@ -263,9 +263,10 @@ const filteredSidebarTree = computed(() =>
       </div>
     </aside>
 
-    <!-- Main content area -->
+    <!-- Main content area. overflow-x-clip (not overflow-auto) so the header
+         sticks while the window scrolls (see layouts/docs.vue) -->
     <div :class="[
-      'flex-1 overflow-auto flex flex-col',
+      'flex-1 min-w-0 overflow-x-clip flex flex-col',
       !isMobile && !isDesktopCollapsed && 'md:ml-72'
     ]">
       <!-- Header -->
@@ -280,15 +281,17 @@ const filteredSidebarTree = computed(() =>
           <div class="flex-1" />
 
           <!-- Theme toggle -->
+          <!-- CSS picks the icon from the .dark class, so SSR and client match -->
           <Button
             variant="ghost"
             size="icon"
             @click="toggleTheme"
-            :aria-label="isCurrentDark ? 'Switch to light mode' : 'Switch to dark mode'"
             class="h-7 w-7 shrink-0"
           >
-            <Sun v-if="isCurrentDark" class="h-4 w-4" />
-            <Moon v-else class="h-4 w-4" />
+            <Sun class="hidden h-4 w-4 dark:block" aria-hidden="true" />
+            <Moon class="h-4 w-4 dark:hidden" aria-hidden="true" />
+            <span class="sr-only dark:hidden">Switch to dark mode</span>
+            <span class="sr-only hidden dark:inline">Switch to light mode</span>
           </Button>
         </div>
       </header>

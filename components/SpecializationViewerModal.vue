@@ -385,28 +385,6 @@ const closeDrawer = () => {
   showLessonsSidebar.value = false
 }
 
-const exportCommonCartridge = async () => {
-  try {
-    if (!specialization.value?.slug) return
-    const response = await fetch(`/api/export-common-cartridge?slug=${specialization.value.slug}`)
-    if (!response.ok) throw new Error('Export failed')
-    
-    const blob = await response.blob()
-    const url = window.URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `${specialization.value.slug}-cartridge.zip`
-    document.body.appendChild(a)
-    a.click()
-    window.URL.revokeObjectURL(url)
-    document.body.removeChild(a)
-    announceForA11y('Common Cartridge exported successfully')
-  } catch (error) {
-    console.error('Failed to export Common Cartridge:', error)
-    announceForA11y('Failed to export Common Cartridge')
-  }
-}
-
 const close = () => {
   emit('close')
   selectedLessonIndex.value = 0
@@ -827,7 +805,7 @@ onBeforeUnmount(() => {
                           <NuxtLink
                             v-if="isOverviewMode && selectedLesson"
                             :to="`/lessons/${selectedLesson.slug}`"
-                            class="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                            class="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted rounded-b-lg transition-colors"
                             :class="getCmsEditUrl() ? '' : 'rounded-t-lg'"
                             @click.stop
                           >
@@ -837,21 +815,13 @@ onBeforeUnmount(() => {
                           <NuxtLink
                             v-else-if="!isOverviewMode && selectedItem"
                             :to="getItemPath(selectedItem.type, selectedItem.slug)"
-                            class="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors"
+                            class="flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted rounded-b-lg transition-colors"
                             :class="getCmsEditUrl() ? '' : 'rounded-t-lg'"
                             @click.stop
                           >
                             <Eye class="w-4 h-4" />
                             View full page
                           </NuxtLink>
-                          <div v-if="(isOverviewMode && selectedLesson) || (!isOverviewMode && selectedItem)" class="h-px bg-border" />
-                          <button
-                            @click.stop="exportCommonCartridge"
-                            class="w-full flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted rounded-b-lg transition-colors text-left"
-                          >
-                            <Download class="w-4 h-4" />
-                            Export Common Cartridge
-                          </button>
                         </div>
                       </div>
                       

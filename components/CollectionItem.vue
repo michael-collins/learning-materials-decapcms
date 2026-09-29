@@ -6,6 +6,7 @@ import BreadcrumbLink from '~/components/ui/breadcrumb/BreadcrumbLink.vue'
 import BreadcrumbSeparator from '~/components/ui/breadcrumb/BreadcrumbSeparator.vue'
 import { Download, ExternalLink, FileText, FileArchive, File, Copy, Check, ChevronDown, Pencil, Share2, X } from 'lucide-vue-next'
 import Button from '~/components/ui/button/Button.vue'
+import { formatDate } from '~/lib/utils'
 import Card from '~/components/ui/card/Card.vue'
 import CardContent from '~/components/ui/card/CardContent.vue'
 import CardHeader from '~/components/ui/card/CardHeader.vue'
@@ -45,6 +46,12 @@ interface Props {
   versionStatus?: string
   version?: string
   hideMenu?: boolean
+  /** Stub content still being developed (frontmatter `placeholder: true`) */
+  placeholder?: boolean
+  /** Keep the options menu and footer but let the slot render its own header (pathway templates) */
+  headerless?: boolean
+  /** Use a wider container (max-w-6xl) for layouts that need the room */
+  wide?: boolean
   prerequisites?: Array<{
     __typename: string
     lesson?: string
@@ -76,14 +83,6 @@ const { toggle: toggleBodyOverflow } = useBodyOverflow()
 // Content references / citations system
 const { references: contentRefs, hasReferences, addReference, clearReferences } = useContentReferences()
 provide('contentReferences', { references: contentRefs, hasReferences, addReference, clearReferences })
-
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  })
-}
 
 const getFileIcon = (filename: string) => {
   const ext = filename.split('.').pop()?.toLowerCase()
@@ -299,30 +298,6 @@ const copyEmbedCode = async () => {
   }
 }
 
-const exportCommonCartridge = async () => {
-  try {
-    // Extract slug from route path
-    const pathParts = route.path.split('/').filter(Boolean)
-    if (pathParts.length < 2) return
-    
-    const slug = pathParts.slice(1).join('/')
-    const response = await fetch(`/api/export-common-cartridge?slug=${slug}`)
-    if (!response.ok) throw new Error('Export failed')
-    
-    const blob = await response.blob()
-    const url = window.URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `${slug}-cartridge.zip`
-    document.body.appendChild(a)
-    a.click()
-    window.URL.revokeObjectURL(url)
-    document.body.removeChild(a)
-  } catch (error) {
-    console.error('Failed to export Common Cartridge:', error)
-  }
-}
-
 const generateCitation = () => {
   const currentYear = new Date().getFullYear()
   // Get current URL including version parameter
@@ -385,9 +360,9 @@ const copyCitation = async () => {
 </script>
 
 <template>
-  <div class="container max-w-4xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+  <div class="container mx-auto py-10 px-4 sm:px-6 lg:px-8" :class="wide ? 'max-w-6xl' : 'max-w-4xl'">
     <article>
-      <header class="mb-8 pb-8" :class="{ 'border-b': breadcrumbs.length > 0 }">
+      <header :class="[headerless ? 'mb-2' : 'mb-8 pb-8', { 'border-b': breadcrumbs.length > 0 && !headerless }]">
         <!-- More menu dropdown -->
         <div v-if="!isEmbed && !hideMenu" class="flex justify-end mb-4">
           <div ref="moreMenuRef" class="relative">
@@ -427,29 +402,21 @@ const copyCitation = async () => {
                 :slug="getContentTypeAndSlug.slug"
                 :current-version="undefined"
               />
-              <div class="h-px bg-border" />
-              
+              <div v-if="allowEmbed" class="h-px bg-border" />
+
               <button
                 v-if="allowEmbed"
                 @click.stop="isEmbedModalOpen = true"
-                class="w-full flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted transition-colors text-left"
+                class="w-full flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted rounded-b-lg transition-colors text-left"
               >
                 <Share2 class="w-4 h-4" />
                 Embed
               </button>
-              <div v-if="allowEmbed" class="h-px bg-border" />
-              
-              <button
-                @click.stop="exportCommonCartridge"
-                class="w-full flex items-center gap-2 px-4 py-2 text-sm text-foreground hover:bg-muted rounded-b-lg transition-colors text-left"
-              >
-                <Download class="w-4 h-4" />
-                Export Common Cartridge
-              </button>
             </div>
           </div>
         </div>
-        
+
+        <template v-if="!headerless">
         <NuxtImg
           v-if="image"
           :src="image"
@@ -458,7 +425,7 @@ const copyCitation = async () => {
           loading="eager"
         />
         
-        <h1 class="text-4xl font-bold tracking-tight mb-4 flex items-center gap-3">
+        <h1 class="text-4xl font-bold tracking-tight mb-4 flex flex-wrap items-center gap-3">
           {{ title }}
           <span
             v-if="versionStatus === 'archived' && !version"
@@ -466,6 +433,7 @@ const copyCitation = async () => {
           >
             Archived
           </span>
+          <InDevelopmentBadge v-if="placeholder" size="md" />
         </h1>
         
         <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
@@ -552,14 +520,24 @@ const copyCitation = async () => {
         <p v-if="description" class="mt-4 text-lg text-muted-foreground leading-relaxed">
           {{ description }}
         </p>
+
+        <p
+          v-if="placeholder"
+          class="mt-6 rounded-lg border border-dashed border-muted-foreground/40 bg-muted/40 px-4 py-3 text-sm text-muted-foreground"
+        >
+          This is still being developed. Its instructions, resources and assessment details may change.
+        </p>
+        </template>
       </header>
 
       <!-- Prerequisites Section -->
       <PrerequisiteSection v-if="prerequisites && prerequisites.length > 0" :prerequisites="prerequisites" />
 
-      <div class="prose dark:prose-invert max-w-none prose-headings:text-foreground prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-foreground prose-p:text-base prose-p:leading-7 prose-li:text-foreground prose-li:text-base prose-code:text-foreground prose-code:text-sm prose-code:bg-muted/50 dark:prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:border prose-code:border-border/50 prose-pre:bg-muted dark:prose-pre:bg-[#0a0a0a] prose-pre:text-foreground prose-pre:border prose-pre:border-border/50 prose-a:text-primary prose-a:font-medium prose-a:no-underline prose-strong:text-foreground prose-blockquote:text-foreground prose-blockquote:border-l-primary">
+      <div v-if="!headerless" class="prose dark:prose-invert max-w-none prose-headings:text-foreground prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-foreground prose-p:text-base prose-p:leading-7 prose-li:text-foreground prose-li:text-base prose-code:text-foreground prose-code:text-sm prose-code:bg-muted/50 dark:prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:border prose-code:border-border/50 prose-pre:bg-muted dark:prose-pre:bg-[#0a0a0a] prose-pre:text-foreground prose-pre:border prose-pre:border-border/50 prose-a:text-primary prose-a:font-medium prose-a:no-underline prose-strong:text-foreground prose-blockquote:text-foreground prose-blockquote:border-l-primary">
         <slot />
       </div>
+      <!-- Headerless (pathway templates): the slot brings its own layout and styles -->
+      <slot v-else />
 
       <!-- Content References / Citations Footer -->
       <ContentReferencesFooter />
@@ -759,7 +737,7 @@ const copyCitation = async () => {
 
 :deep(.prose a:hover) {
   text-decoration: underline;
-  text-decoration-color: hsl(var(--primary) / 0.6);
+  text-decoration-color: color-mix(in oklch, var(--color-primary) 60%, transparent);
   text-underline-offset: 3px;
 }
 
@@ -769,7 +747,7 @@ const copyCitation = async () => {
 :deep(.prose h4 a),
 :deep(.prose h5 a),
 :deep(.prose h6 a) {
-  color: hsl(var(--foreground));
+  color: var(--color-foreground);
   text-decoration: none;
 }
 
