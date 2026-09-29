@@ -18,6 +18,7 @@ const showToc = computed(() => sections.value.length >= 3)
     <ItemHero :item="item" byline />
     <ItemContext v-if="item.contexts.length" class="mt-6" :contexts="item.contexts" />
     <ItemPrerequisites class="mt-6" :prerequisites="item.prerequisites" />
+    <ItemAttachments class="mt-6 max-w-xl" :attachments="item.attachments" />
 
     <details v-if="showToc" class="mt-8 rounded-lg border px-4 py-3 xl:hidden">
       <summary class="cursor-pointer text-sm font-medium">On this page</summary>

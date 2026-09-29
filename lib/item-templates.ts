@@ -1,9 +1,28 @@
 /**
- * The content page templates as the /design workbench presents them: what
- * each is for, when a page gets it, and real items that show it off.
- * (The templates themselves live in components/item/template/.)
+ * The content page templates: the component for each (the live pages and
+ * the workbench both render through this map), and how the /design
+ * workbench presents them: what each is for, when a page gets it, and
+ * real items that show it off.
  */
+import type { Component } from 'vue'
 import type { ItemCollection, ItemTemplate } from '~/composables/useItemData'
+import LessonHub from '~/components/item/template/LessonHub.vue'
+import LectureSlides from '~/components/item/template/LectureSlides.vue'
+import TutorialSteps from '~/components/item/template/TutorialSteps.vue'
+import TutorialPlaylist from '~/components/item/template/TutorialPlaylist.vue'
+import ArticleEssay from '~/components/item/template/ArticleEssay.vue'
+import ArticlePrompt from '~/components/item/template/ArticlePrompt.vue'
+import ArticleListen from '~/components/item/template/ArticleListen.vue'
+
+export const ITEM_TEMPLATE_COMPONENTS: Record<ItemTemplate, Component> = {
+  hub: LessonHub,
+  slides: LectureSlides,
+  steps: TutorialSteps,
+  playlist: TutorialPlaylist,
+  essay: ArticleEssay,
+  prompt: ArticlePrompt,
+  listen: ArticleListen,
+}
 
 export interface ItemTemplateGuide {
   /** URL id, e.g. /design/content/lesson-hub */

@@ -30,9 +30,10 @@ const facts = computed(() => factList(
 
     <ItemBody class="mt-10 max-w-3xl" :doc="item.doc" :nodes="notes" />
 
-    <div v-if="item.contexts.length || item.prerequisites.length" class="mt-10 grid gap-6 sm:grid-cols-2">
+    <div v-if="item.contexts.length || item.prerequisites.length || item.attachments.length" class="mt-10 grid gap-6 sm:grid-cols-2">
       <ItemContext :contexts="item.contexts" />
       <ItemPrerequisites :prerequisites="item.prerequisites" />
+      <ItemAttachments :attachments="item.attachments" />
     </div>
 
     <ItemSequenceNav class="mt-14" :contexts="item.contexts" />

@@ -38,7 +38,7 @@ const { data: resolved } = await useAsyncData('design-content-resolved', async (
 const { data: sample } = await useAsyncData('design-content-context', () => loadItem('articles', 'dmd100-lesson-1-topics-design-thinking'))
 
 const rules = [
-  ['Frontmatter', 'A template field names one the type offers (template: playlist).'],
+  ['Frontmatter', 'A template field names one the type offers (template: playlist). Tutorials and articles have it in the CMS as "Page template"; left empty, the rules below decide.'],
   ['Articles', 'Tagged reading → prompt. Tagged listening → listen. Otherwise essay.'],
   ['Tutorials', 'Two or more videos and under 150 words of text → playlist. Otherwise steps.'],
   ['Lessons, lectures', 'One template each: hub and slides.'],

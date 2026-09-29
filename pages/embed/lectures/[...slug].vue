@@ -1,62 +1,20 @@
 <script setup lang="ts">
-import { buildSupportingMaterialSchema } from '~/lib/oer-schema-builder'
+/**
+ * An embeddable lecture (e.g. inside Canvas): the same template as the
+ * lecture page, without the site chrome. ?version=<x> embeds an
+ * archived snapshot where one exists.
+ */
+definePageMeta({ layout: 'embed' })
 
-const route = useRoute()
-
-definePageMeta({
-  layout: 'embed'
-})
-
-// Get the lecture path
-const slug = Array.isArray(route.params.slug) ? route.params.slug : [route.params.slug]
-const slugString = slug.join('/')
-
-// Use versioned embed composable
-const { content: lecture, versionParam, currentVersion, latestVersion, isOutdated } = useVersionedEmbed('lectures', slugString)
-
-// Generate OER Schema
-const oerSchema = computed(() => {
-  if (!lecture.value) return null
-  const baseUrl = useRequestURL().origin
-  // Ensure _path is set on the document
-  const lectureWithPath = {
-    ...lecture.value,
-    _path: `/lectures/${slugString}`
-  }
-  return buildSupportingMaterialSchema(lectureWithPath, baseUrl, versionParam.value)
-})
+const { item } = await useItemPage('lectures')
 </script>
 
 <template>
   <div>
-    <OERSchemaScript v-if="oerSchema" :schema="oerSchema" />
-    
-    <div v-if="lecture" key="lecture-content">
-      <CollectionItem
-        :breadcrumbs="[]"
-        :title="lecture.title"
-        :placeholder="!!(lecture.placeholder ?? lecture.meta?.placeholder)"
-        :date="lecture.date"
-        :author="lecture.author"
-        :authorUrl="lecture.authorUrl"
-        :difficulty="lecture.difficulty"
-        :license="lecture.license"
-        :aiLicense="lecture.aiLicense"
-        :allowEmbed="false"
-        :image="lecture.image"
-        :imageAlt="lecture.imageAlt"
-        :tags="lecture.tags"
-        :attachments="lecture.attachments"
-        :versionStatus="lecture.versionStatus"
-        :hideMenu="true"
-      >
-        <ContentRenderer :value="lecture" />
-      </CollectionItem>
-    </div>
+    <ItemPage v-if="item" :item="item" embed />
     <div v-else class="container py-8">
       <div class="text-center">
-        <h1 class="text-2xl font-bold mb-4">Lecture not found</h1>
-        <p class="text-gray-600">The requested lecture{{ versionParam ? ` (version ${versionParam})` : '' }} could not be found.</p>
+        <h1 class="mb-4 text-2xl font-bold">Lecture not found</h1>
       </div>
     </div>
   </div>

@@ -9,6 +9,7 @@
  * for types whose collection reads v/ files.
  */
 import { CONTENT_TYPES, parseContentRef } from '~/lib/content-refs'
+import { buildAssociatedMaterialSchema, buildLessonSchema, buildSupportingMaterialSchema } from '~/lib/oer-schema-builder'
 import {
   bodyNodes,
   findElements,
@@ -77,11 +78,19 @@ export interface ItemMedia {
   episode?: ItemEpisode
 }
 
-/** One line in an item's facts panel (see ItemFacts) */
+/** One line in an item's facts panel (see ItemFacts); `to` links the value */
 export interface ItemFact {
   label: string
   value: string
   hint?: string
+  to?: string
+}
+
+/** A download (`file`) or an external link (`url`), as the CMS writes them */
+export interface ItemAttachment {
+  title: string
+  file?: string
+  url?: string
 }
 
 /** The facts that apply, e.g. `factList(item.difficulty && { label: 'Difficulty', value: item.difficulty })` */
@@ -102,6 +111,8 @@ export interface ItemData {
   version?: string
   /** Set when showing an archived snapshot rather than the latest version */
   archivedVersion?: string
+  /** The ?version= this was loaded for, whether or not that snapshot exists */
+  requestedVersion?: string
   courses: string[]
   tags: string[]
   difficulty?: string
@@ -114,6 +125,9 @@ export interface ItemData {
   image?: string
   imageAlt?: string
   placeholder: boolean
+  attachments: ItemAttachment[]
+  /** The subject area it belongs to (frontmatter `specialization`) */
+  specialization?: { slug: string, title: string }
   /** A lesson's contents */
   outline: ResolvedModule[]
   /** Where it's used, tightest first: lessons, then its course, then pathways */
@@ -271,6 +285,36 @@ function authorsOf(doc: any): ItemData['authors'] {
   return author ? [{ name: String(author), url: read(doc, 'authorUrl') || undefined }] : []
 }
 
+const OUTLINE_TYPES = ['lectures', 'tutorials', 'exercises', 'articles', 'projects'] as const
+
+/**
+ * A lesson's contents as an outline. Lessons without one may still list
+ * their contents the older ways: `items` ({ __typename: 'lectures',
+ * lecture: 'x' }) or per-type lists (lectures: ['x']). Those become one
+ * "Contents" group.
+ */
+function lessonOutline(doc: any): unknown[] {
+  if (Array.isArray(doc.outline) && doc.outline.length) return doc.outline
+  const refs: string[] = []
+  for (const item of Array.isArray(doc.items) ? doc.items : []) {
+    const collection = item?.__typename ?? item?.type
+    const field = CONTENT_TYPES[collection as keyof typeof CONTENT_TYPES]?.field
+    const slug = field ? item[field] : undefined
+    if (typeof slug === 'string' && slug) refs.push(`${collection}/${slug}`)
+  }
+  for (const collection of OUTLINE_TYPES) {
+    for (const slug of list(read(doc, collection))) refs.push(`${collection}/${slug}`)
+  }
+  return refs.length ? [{ title: 'Contents', items: refs.map(content => ({ content })) }] : []
+}
+
+async function specializationOf(doc: any): Promise<ItemData['specialization']> {
+  const slug = read(doc, 'specialization')
+  if (typeof slug !== 'string' || !slug) return undefined
+  const spec: any = await queryCollection('specializations').path(`/specializations/${slug}`).first()
+  return spec ? { slug, title: spec.title } : undefined
+}
+
 export async function loadItem(collection: ItemCollection, slug: string, version?: string): Promise<ItemData | null> {
   let doc: any = null
   let archivedVersion: string | undefined
@@ -282,12 +326,16 @@ export async function loadItem(collection: ItemCollection, slug: string, version
   if (!doc) return null
 
   const nodes = bodyNodes(doc)
-  const [outline, prerequisites, contexts] = await Promise.all([
-    collection === 'lessons' ? resolveOutline(doc.outline) : Promise.resolve([] as ResolvedModule[]),
+  const [outline, prerequisites, contexts, specialization] = await Promise.all([
+    collection === 'lessons' ? resolveOutline(lessonOutline(doc)) : Promise.resolve([] as ResolvedModule[]),
     resolvePrerequisites(doc.prerequisites),
     findContexts(collection, slug, doc),
+    specializationOf(doc),
   ])
   const words = wordCount(nodes)
+  const attachments = (Array.isArray(read(doc, 'attachments')) ? read(doc, 'attachments') : [])
+    .filter((a: any) => a && (a.file || a.url))
+    .map((a: any) => ({ title: String(a.title || a.file || a.url), file: a.file || undefined, url: a.url || undefined }))
 
   return {
     collection,
@@ -301,6 +349,7 @@ export async function loadItem(collection: ItemCollection, slug: string, version
     date: read(doc, 'date') || undefined,
     version: archivedVersion ?? (read(doc, 'version') || undefined),
     archivedVersion,
+    requestedVersion: version,
     courses: [...new Set([...list(read(doc, 'courses')), ...list(read(doc, 'course'))])],
     tags: list(read(doc, 'tags')),
     difficulty: read(doc, 'difficulty') || undefined,
@@ -313,10 +362,35 @@ export async function loadItem(collection: ItemCollection, slug: string, version
     image: read(doc, 'image') || undefined,
     imageAlt: read(doc, 'imageAlt') || undefined,
     placeholder: Boolean(read(doc, 'placeholder')),
+    attachments,
+    specialization,
     outline,
     contexts,
     headings: headingsOf(nodes),
     media: mediaOf(collection, doc, nodes),
     doc,
   }
+}
+
+/**
+ * OER Schema (JSON-LD) for an item, with the builder each type has always
+ * used: lessons list their lectures, exercises and projects as components.
+ */
+export function itemSchema(item: ItemData, origin: string) {
+  const doc = { ...item.doc, _path: item.url }
+  if (item.collection === 'lessons') {
+    const parts = (collection: string) => item.outline
+      .flatMap(m => m.items)
+      .filter(i => i.collection === collection && i.href)
+      .map(i => ({ slug: i.href!.split('/').pop(), title: i.title, difficulty: i.difficulty }))
+    return buildLessonSchema(
+      doc,
+      item.specialization as any,
+      { lectures: parts('lectures'), exercises: parts('exercises'), projects: parts('projects') } as any,
+      origin,
+    )
+  }
+  return item.collection === 'lectures'
+    ? buildSupportingMaterialSchema(doc, origin, item.archivedVersion)
+    : buildAssociatedMaterialSchema(doc, origin, item.archivedVersion)
 }

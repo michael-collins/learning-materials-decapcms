@@ -37,7 +37,9 @@ const parts = computed(() => {
   }
 })
 
-const hasBefore = computed(() => !!parts.value.before || props.item.prerequisites.length > 0)
+const hasBefore = computed(() =>
+  !!parts.value.before || props.item.prerequisites.length > 0 || props.item.attachments.length > 0,
+)
 const beforeId = computed(() => parts.value.before?.id || 'before-you-start')
 
 // The rail follows the page: "before you start", then each section and the steps inside it
@@ -84,6 +86,7 @@ const facts = computed(() => factList(
           <h2 :id="beforeId" class="scroll-mt-20 text-lg font-semibold tracking-tight">Before you start</h2>
           <ItemBody v-if="parts.before" class="mt-3" :doc="item.doc" :nodes="parts.before.nodes" />
           <ItemPrerequisites class="mt-4" :prerequisites="item.prerequisites" />
+          <ItemAttachments class="mt-4" :attachments="item.attachments" />
         </section>
 
         <section v-for="s in parts.sections" :key="s.id" :aria-labelledby="s.id">

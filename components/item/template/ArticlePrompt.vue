@@ -22,12 +22,13 @@ const eyebrow = computed(() => ['Reading response', ...props.item.courses].join(
     <ItemContext v-if="item.contexts.length" class="mt-6" :contexts="item.contexts" />
 
     <div class="mt-8 max-w-3xl space-y-4">
-      <section v-if="hasReading" aria-labelledby="prompt-reading" class="rounded-xl border bg-card p-6">
+      <section v-if="hasReading || item.attachments.length" aria-labelledby="prompt-reading" class="rounded-xl border bg-card p-6">
         <h2 id="prompt-reading" class="flex items-center gap-2 text-lg font-semibold tracking-tight">
           <BookOpen class="h-5 w-5 text-primary" aria-hidden="true" />
           Read
         </h2>
         <ItemBody class="mt-3" :doc="item.doc" :nodes="parts.intro" />
+        <ItemAttachments class="mt-4" :attachments="item.attachments" />
       </section>
       <ItemSectionCards :doc="item.doc" :sections="parts.sections" />
     </div>

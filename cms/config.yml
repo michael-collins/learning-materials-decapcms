@@ -25,6 +25,15 @@ collections:
     fields: # The fields for each document, usually in front matter
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Description", name: "description", widget: "text", required: false}
+      - label: "Page template"
+        name: "template"
+        widget: "select"
+        required: false
+        options:
+          - {label: "Essay (long-form reading)", value: "essay"}
+          - {label: "Prompt (reading response)", value: "prompt"}
+          - {label: "Listen (podcast episode)", value: "listen"}
+        hint: "How the page is laid out. Leave empty to choose from the tags: reading → Prompt, listening → Listen, anything else → Essay. See /design/content."
       - label: "Authors"
         name: "authors"
         widget: "list"
@@ -131,6 +140,14 @@ collections:
     fields: # The fields for each document, usually in front matter
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Description", name: "description", widget: "text", required: false}
+      - label: "Page template"
+        name: "template"
+        widget: "select"
+        required: false
+        options:
+          - {label: "Steps (written walkthrough)", value: "steps"}
+          - {label: "Playlist (series of videos)", value: "playlist"}
+        hint: "How the page is laid out. Leave empty to choose from the content: two or more videos with little text → Playlist, otherwise Steps. See /design/content."
       - label: "Authors"
         name: "authors"
         widget: "list"

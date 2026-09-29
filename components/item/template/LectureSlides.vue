@@ -21,6 +21,11 @@ const facts = computed(() => factList(
   props.item.courses.length > 0 && { label: 'Course', value: props.item.courses.join(' or ') },
   props.item.authors.length > 0 && { label: 'Presenter', value: props.item.authors.map(a => a.name).join(', ') },
   props.item.duration && { label: 'Length', value: props.item.duration },
+  props.item.specialization && {
+    label: 'Specialization',
+    value: props.item.specialization.title,
+    to: `/specializations/${props.item.specialization.slug}`,
+  },
 ))
 </script>
 
@@ -36,6 +41,7 @@ const facts = computed(() => factList(
       </div>
       <aside class="space-y-6 lg:sticky lg:top-20 lg:self-start">
         <ItemFacts :facts="facts" layout="stack" />
+        <ItemAttachments :attachments="item.attachments" />
         <ItemContext :contexts="item.contexts" />
         <ItemPrerequisites :prerequisites="item.prerequisites" />
         <ItemToc v-if="noteHeadings.length > 1" :headings="noteHeadings" title="In the notes" />

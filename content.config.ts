@@ -64,6 +64,9 @@ export default defineContentConfig({
         versionStatus: z.enum(['latest', 'archived', 'deprecated']).optional(),
         publishEmbed: z.boolean().optional(),
         placeholder,
+        // Page layout: essay, prompt or listen (see /design/content); empty
+        // picks one from the tags
+        template: z.string().optional(),
         attachments: z.array(z.object({
           file: z.string().optional(),
           url: z.string().optional(),
@@ -94,6 +97,9 @@ export default defineContentConfig({
         versionStatus: z.enum(['latest', 'archived', 'deprecated']).optional(),
         publishEmbed: z.boolean().optional(),
         placeholder,
+        // Page layout: steps or playlist (see /design/content); empty picks
+        // one from the content
+        template: z.string().optional(),
         attachments: z.array(z.object({
           file: z.string().optional(),
           url: z.string().optional(),

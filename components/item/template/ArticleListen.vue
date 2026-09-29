@@ -31,6 +31,7 @@ const eyebrow = computed(() => ['Listening', ...props.item.courses].join(' · ')
 
     <ItemEpisode v-if="item.media.episode" class="mt-8 max-w-3xl" :episode="item.media.episode" />
     <ItemBody class="mt-8 max-w-3xl" :doc="item.doc" :nodes="note" size="lg" />
+    <ItemAttachments class="mt-8 max-w-xl" :attachments="item.attachments" />
 
     <ItemContext v-if="item.contexts.length" class="mt-10" :contexts="item.contexts" />
     <ItemSequenceNav class="mt-14" :contexts="item.contexts" />

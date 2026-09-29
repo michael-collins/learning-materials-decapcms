@@ -1,59 +1,20 @@
 <script setup lang="ts">
-import { buildAssociatedMaterialSchema } from '~/lib/oer-schema-builder'
+/**
+ * An embeddable article (e.g. inside Canvas): the same template as the
+ * article page, without the site chrome. ?version=<x> embeds an
+ * archived snapshot where one exists.
+ */
+definePageMeta({ layout: 'embed' })
 
-const route = useRoute()
-
-definePageMeta({
-  layout: 'embed'
-})
-
-// Get the article path
-const slug = Array.isArray(route.params.slug) ? route.params.slug : [route.params.slug]
-const slugString = slug.join('/')
-
-// Use versioned embed composable
-const { content: article, versionParam, currentVersion, latestVersion, isOutdated, pending } = useVersionedEmbed('articles', slugString)
-
-// Generate OER Schema
-const oerSchema = computed(() => {
-  if (!article.value) return null
-  const baseUrl = useRequestURL().origin
-  const articleWithPath = {
-    ...article.value,
-    _path: `/articles/${slugString}`
-  }
-  return buildAssociatedMaterialSchema(articleWithPath, baseUrl, versionParam.value)
-})
+const { item } = await useItemPage('articles')
 </script>
 
 <template>
   <div>
-    <OERSchemaScript v-if="oerSchema" :schema="oerSchema" />
-    
-    <div v-if="article" key="article-content">
-      <CollectionItem
-        :breadcrumbs="[]"
-        :title="article.title"
-        :placeholder="!!(article.placeholder ?? article.meta?.placeholder)"
-        :author="article.author"
-        :authorUrl="article.authorUrl"
-        :license="article.license"
-        :aiLicense="article.aiLicense"
-        :allowEmbed="false"
-        :image="article.image"
-        :imageAlt="article.imageAlt"
-        :tags="article.tags"
-        :attachments="article.attachments"
-        :versionStatus="article.versionStatus"
-        :hideMenu="true"
-      >
-        <ContentRenderer :value="article" />
-      </CollectionItem>
-    </div>
+    <ItemPage v-if="item" :item="item" embed />
     <div v-else class="container py-8">
       <div class="text-center">
-        <h1 class="text-2xl font-bold mb-4">Article not found</h1>
-        <p class="text-gray-600">The requested article{{ versionParam ? ` (version ${versionParam})` : '' }} could not be found.</p>
+        <h1 class="mb-4 text-2xl font-bold">Article not found</h1>
       </div>
     </div>
   </div>

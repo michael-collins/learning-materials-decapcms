@@ -1,33 +1,16 @@
 <script setup lang="ts">
 /**
  * One content page template, rendered with real items: pick a template,
- * then a sample. Each template renders exactly as a page would inside
- * CollectionItem (which adds the options menu and license footer).
+ * then a sample. The live pages render the same components inside
+ * CollectionItem (see ItemPage), which adds the options menu and footer.
  */
-import { ITEM_TEMPLATE_GUIDE } from '~/lib/item-templates'
-import LessonHub from '~/components/item/template/LessonHub.vue'
-import LectureSlides from '~/components/item/template/LectureSlides.vue'
-import TutorialSteps from '~/components/item/template/TutorialSteps.vue'
-import TutorialPlaylist from '~/components/item/template/TutorialPlaylist.vue'
-import ArticleEssay from '~/components/item/template/ArticleEssay.vue'
-import ArticlePrompt from '~/components/item/template/ArticlePrompt.vue'
-import ArticleListen from '~/components/item/template/ArticleListen.vue'
+import { ITEM_TEMPLATE_COMPONENTS, ITEM_TEMPLATE_GUIDE } from '~/lib/item-templates'
 
 definePageMeta({ layout: 'docs' })
 
 const route = useRoute()
 const id = computed(() => String(route.params.template))
 const guide = computed(() => ITEM_TEMPLATE_GUIDE.find(t => t.id === id.value) ?? ITEM_TEMPLATE_GUIDE[0]!)
-
-const components: Record<string, any> = {
-  'lesson-hub': LessonHub,
-  'lecture-slides': LectureSlides,
-  'tutorial-steps': TutorialSteps,
-  'tutorial-playlist': TutorialPlaylist,
-  'article-essay': ArticleEssay,
-  'article-prompt': ArticlePrompt,
-  'article-listen': ArticleListen,
-}
 
 // The template picker, grouped by type
 const types = computed(() => {
@@ -97,7 +80,7 @@ useHead({ title: () => `${guide.value.type}: ${guide.value.name} · Design syste
     </div>
 
     <div v-if="item" class="rounded-xl border bg-background p-6 sm:p-10">
-      <component :is="components[guide.id]" :key="`${guide.id}-${selected}`" :item="item" />
+      <component :is="ITEM_TEMPLATE_COMPONENTS[guide.template]" :key="`${guide.id}-${selected}`" :item="item" />
     </div>
     <p v-else class="rounded-lg border border-dashed p-6 text-sm text-muted-foreground">
       This sample ({{ guide.samples[selected]?.slug }}) wasn't found.

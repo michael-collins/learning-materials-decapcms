@@ -17,6 +17,11 @@ const pathways = computed(() => props.item.contexts.filter(c => c.kind === 'path
 const facts = computed(() => factList(
   props.item.courses.length > 0 && { label: 'Course', value: props.item.courses.join(' or ') },
   props.item.duration && { label: 'Time', value: props.item.duration },
+  props.item.specialization && {
+    label: 'Specialization',
+    value: props.item.specialization.title,
+    to: `/specializations/${props.item.specialization.slug}`,
+  },
 ))
 </script>
 
@@ -48,6 +53,7 @@ const facts = computed(() => factList(
         </div>
         <ItemContext :contexts="item.contexts" />
         <ItemPrerequisites :prerequisites="item.prerequisites" />
+        <ItemAttachments :attachments="item.attachments" />
       </aside>
 
       <div class="min-w-0 space-y-12 lg:col-start-1 lg:row-start-1">
