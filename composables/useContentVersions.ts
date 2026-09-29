@@ -103,11 +103,14 @@ export const useContentVersions = async (
               return
             }
             
-            if (itemVersion && itemAllowEmbed && itemVersionStatus === 'archived') {
+            // Anything in v/ is an archived snapshot, whatever its own
+            // versionStatus says: some snapshots (the pathways' 0.9.0) kept
+            // the 'latest' they had when taken. Deprecated ones stay hidden.
+            if (itemVersion && itemAllowEmbed && itemVersionStatus !== 'deprecated') {
               console.log(`[useContentVersions] ✓ Adding archived version: ${itemVersion}`)
               versions.value.push({
                 version: itemVersion,
-                versionStatus: itemVersionStatus || 'archived',
+                versionStatus: 'archived',
                 publishedAt: item.date
               })
             } else {

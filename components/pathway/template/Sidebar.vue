@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Direction B — Overview with a sidebar. The route gets the main column;
+ * Template "sidebar". The route gets the main column;
  * the facts, prerequisite and test-out stay in view in a sticky sidebar.
  */
 import type { PathwayData } from '~/composables/usePathwayData'

@@ -123,6 +123,11 @@ export default defineNuxtConfig({
     '/specializations/cgi-foundations': { redirect: { to: '/pathways/cgi-foundations', statusCode: 301 }, prerender: false },
     // Design workbench: the prototypes section starts at direction A
     '/design/prototypes': { redirect: '/design/prototypes/a', prerender: false },
+    // Pathway pages render per request so ?version=<x> (archived snapshots)
+    // is honored; Netlify serves a prerendered page without its query string.
+    '/pathways': { prerender: true },
+    '/pathways/**': { prerender: false },
+    '/embed/pathways/**': { prerender: false },
   },
 
   nitro: {

@@ -30,9 +30,10 @@ async function fetchCounts() {
 
   for (const col of collections.value) {
     try {
-      // Use Nuxt Content's queryCollection to count items
+      // Use Nuxt Content's queryCollection to count items (latest versions
+      // only, as the collection list shows them; snapshots live under /v/)
       const items = await queryCollection(col.name as any).all()
-      counts[col.name] = items?.length ?? 0
+      counts[col.name] = items?.filter((i: any) => !/\/v\/[^/]+$/.test(i.path ?? '')).length ?? 0
     } catch {
       counts[col.name] = 0
     }

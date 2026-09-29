@@ -678,6 +678,16 @@ collections:
         import_children: false
         show_levels: true
         hint: "The route through this pathway. Top-level entries are modules; their children link lessons, lectures, exercises and projects. Tag an entry with a level when it only applies to that level."
+      - label: "Page template"
+        name: "template"
+        widget: "select"
+        required: false
+        default: "matrix"
+        options:
+          - {label: "Level matrix (modules × levels)", value: "matrix"}
+          - {label: "Syllabus (one column)", value: "syllabus"}
+          - {label: "Sidebar (facts beside the route)", value: "sidebar"}
+        hint: "How the pathway page is laid out. See /design/prototypes for the three."
       - label: "Levels"
         name: "levels"
         widget: "select"

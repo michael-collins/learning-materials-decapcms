@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Direction A — Syllabus. One reading column, top to bottom, like a course
+ * Template "syllabus". One reading column, top to bottom, like a course
  * syllabus: what it is, the facts, what you'll learn, the route, then how
  * to test out.
  */

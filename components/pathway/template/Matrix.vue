@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Direction C — Level matrix. Leads with how the pathway differs by level:
+ * Template "matrix" (the default). Leads with how the pathway differs by level:
  * modules as rows, levels as columns. Single-level pathways (Foundations)
  * show their modules as a grid of cards instead.
  */

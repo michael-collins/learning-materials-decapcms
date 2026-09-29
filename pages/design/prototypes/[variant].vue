@@ -4,10 +4,11 @@ definePageMeta({ layout: 'docs' })
 const route = useRoute()
 const variant = computed(() => String(route.params.variant))
 
+// a/b/c URLs kept from the design review; each maps to a pathway `template`
 const directions = [
-  { id: 'a', name: 'A · Syllabus', note: 'One reading column, top to bottom, like a course syllabus. Calm and linear; the facts sit in a band under the title.' },
-  { id: 'b', name: 'B · Sidebar', note: 'The route takes the main column; facts, prerequisite and test-out stay in view in a sticky sidebar. Best for scanning on a wide screen.' },
-  { id: 'c', name: 'C · Level matrix', note: 'Leads with how the pathway differs by level: modules as rows, levels as columns. Single-level pathways show module cards.' },
+  { id: 'a', name: 'A · Syllabus', template: 'syllabus', note: 'One reading column, top to bottom, like a course syllabus. Calm and linear; the facts sit in a band under the title.' },
+  { id: 'b', name: 'B · Sidebar', template: 'sidebar', note: 'The route takes the main column; facts, prerequisite and test-out stay in view in a sticky sidebar. Best for scanning on a wide screen.' },
+  { id: 'c', name: 'C · Level matrix', template: 'matrix', note: 'Leads with how the pathway differs by level: modules as rows, levels as columns. Single-level pathways show module cards.' },
 ]
 const direction = computed(() => directions.find(d => d.id === variant.value) ?? directions[0]!)
 useHead({ title: () => `Prototype ${direction.value.name} · Design system` })
@@ -31,7 +32,7 @@ const pathway = computed(() => pathways.value?.[selected.value] ?? null)
 <template>
   <DesignShell
     title="Pathway page prototypes"
-    description="Three directions for the pathway page, built from the pathway blocks with real data. Pick one (or a mix) and it becomes /pathways/[slug]."
+    description="The three pathway page templates, built from the pathway blocks with real data. Each pathway picks one in its frontmatter template field (matrix is the default)."
   >
     <div class="mb-8 space-y-4">
       <nav class="flex flex-wrap gap-2" aria-label="Directions">
@@ -46,7 +47,10 @@ const pathway = computed(() => pathways.value?.[selected.value] ?? null)
           {{ d.name }}
         </NuxtLink>
       </nav>
-      <p class="max-w-3xl text-sm text-muted-foreground">{{ direction.note }}</p>
+      <p class="max-w-3xl text-sm text-muted-foreground">
+        {{ direction.note }}
+        Use it with <code class="rounded bg-muted px-1 font-mono text-xs text-foreground">template: {{ direction.template }}</code> in a pathway's frontmatter{{ direction.template === 'matrix' ? ' (or leave it out: matrix is the default)' : '' }}.
+      </p>
       <div class="flex flex-wrap items-center gap-2 border-t pt-4">
         <span class="text-sm text-muted-foreground">Show:</span>
         <button
@@ -64,9 +68,9 @@ const pathway = computed(() => pathways.value?.[selected.value] ?? null)
     </div>
 
     <div v-if="pathway" class="rounded-xl border bg-background p-6 sm:p-10">
-      <PathwayPrototypeSyllabus v-if="direction.id === 'a'" :key="`a-${selected}`" :pathway="pathway" />
-      <PathwayPrototypeSidebar v-else-if="direction.id === 'b'" :key="`b-${selected}`" :pathway="pathway" />
-      <PathwayPrototypeMatrix v-else :key="`c-${selected}`" :pathway="pathway" />
+      <PathwayTemplateSyllabus v-if="direction.id === 'a'" :key="`a-${selected}`" :pathway="pathway" />
+      <PathwayTemplateSidebar v-else-if="direction.id === 'b'" :key="`b-${selected}`" :pathway="pathway" />
+      <PathwayTemplateMatrix v-else :key="`c-${selected}`" :pathway="pathway" />
     </div>
   </DesignShell>
 </template>

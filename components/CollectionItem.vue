@@ -47,6 +47,10 @@ interface Props {
   hideMenu?: boolean
   /** Stub content still being developed (frontmatter `placeholder: true`) */
   placeholder?: boolean
+  /** Keep the options menu and footer but let the slot render its own header (pathway templates) */
+  headerless?: boolean
+  /** Use a wider container (max-w-6xl) for layouts that need the room */
+  wide?: boolean
   prerequisites?: Array<{
     __typename: string
     lesson?: string
@@ -363,9 +367,9 @@ const copyCitation = async () => {
 </script>
 
 <template>
-  <div class="container max-w-4xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+  <div class="container mx-auto py-10 px-4 sm:px-6 lg:px-8" :class="wide ? 'max-w-6xl' : 'max-w-4xl'">
     <article>
-      <header class="mb-8 pb-8" :class="{ 'border-b': breadcrumbs.length > 0 }">
+      <header :class="[headerless ? 'mb-2' : 'mb-8 pb-8', { 'border-b': breadcrumbs.length > 0 && !headerless }]">
         <!-- More menu dropdown -->
         <div v-if="!isEmbed && !hideMenu" class="flex justify-end mb-4">
           <div ref="moreMenuRef" class="relative">
@@ -418,7 +422,8 @@ const copyCitation = async () => {
             </div>
           </div>
         </div>
-        
+
+        <template v-if="!headerless">
         <NuxtImg
           v-if="image"
           :src="image"
@@ -529,14 +534,17 @@ const copyCitation = async () => {
         >
           This is still being developed. Its instructions, resources and assessment details may change.
         </p>
+        </template>
       </header>
 
       <!-- Prerequisites Section -->
       <PrerequisiteSection v-if="prerequisites && prerequisites.length > 0" :prerequisites="prerequisites" />
 
-      <div class="prose dark:prose-invert max-w-none prose-headings:text-foreground prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-foreground prose-p:text-base prose-p:leading-7 prose-li:text-foreground prose-li:text-base prose-code:text-foreground prose-code:text-sm prose-code:bg-muted/50 dark:prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:border prose-code:border-border/50 prose-pre:bg-muted dark:prose-pre:bg-[#0a0a0a] prose-pre:text-foreground prose-pre:border prose-pre:border-border/50 prose-a:text-primary prose-a:font-medium prose-a:no-underline prose-strong:text-foreground prose-blockquote:text-foreground prose-blockquote:border-l-primary">
+      <div v-if="!headerless" class="prose dark:prose-invert max-w-none prose-headings:text-foreground prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-foreground prose-p:text-base prose-p:leading-7 prose-li:text-foreground prose-li:text-base prose-code:text-foreground prose-code:text-sm prose-code:bg-muted/50 dark:prose-code:bg-white/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:border prose-code:border-border/50 prose-pre:bg-muted dark:prose-pre:bg-[#0a0a0a] prose-pre:text-foreground prose-pre:border prose-pre:border-border/50 prose-a:text-primary prose-a:font-medium prose-a:no-underline prose-strong:text-foreground prose-blockquote:text-foreground prose-blockquote:border-l-primary">
         <slot />
       </div>
+      <!-- Headerless (pathway templates): the slot brings its own layout and styles -->
+      <slot v-else />
 
       <!-- Content References / Citations Footer -->
       <ContentReferencesFooter />

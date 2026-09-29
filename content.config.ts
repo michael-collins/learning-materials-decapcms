@@ -222,7 +222,9 @@ export default defineContentConfig({
     }),
     pathways: defineCollection({
       type: 'page',
-      source: 'pathways/*/index.md',
+      // index.md is the latest version; v/<version>.md are archived snapshots,
+      // served at /pathways/<slug>?version=<version>
+      source: 'pathways/**/*.md',
       schema: z.object({
         recordId: z.string().optional(),
         title: z.string(),
@@ -238,6 +240,8 @@ export default defineContentConfig({
         outline: z.array(outlineNodeSchema).optional(),
         // Levels this pathway is offered at; outline nodes can be level-tagged
         levels: z.array(z.enum(['Beginner', 'Intermediate', 'Advanced'])).optional(),
+        // Page layout: matrix (default), syllabus or sidebar
+        template: z.enum(['matrix', 'syllabus', 'sidebar']).optional(),
         learningObjectives: z.array(z.string()).optional(),
         // Typed references, e.g. { __typename: 'pathways', pathway: 'cgi-foundations' }
         prerequisites: z.array(z.any()).optional(),
