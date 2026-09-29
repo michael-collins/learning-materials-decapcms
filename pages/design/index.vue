@@ -7,7 +7,8 @@ const pages = [
   { to: '/design/type', title: 'Type', text: 'Font families, the type scale and the article (prose) styles used on content pages.' },
   { to: '/design/components', title: 'Components', text: 'The UI primitives, the markdown (MDC) content components and the app components, rendered live.' },
   { to: '/design/pathway', title: 'Pathway blocks', text: 'The building blocks for the pathway page, shown with real pathway data.' },
-  { to: '/design/prototypes/a', title: 'Prototypes', text: 'Pathway page directions to choose between, each shown with CGI Foundations, Game Artist and an in-development pathway.' },
+  { to: '/design/prototypes/a', title: 'Pathway templates', text: 'The three pathway page layouts (matrix, syllabus, sidebar), each shown with CGI Foundations, Game Artist and an in-development pathway.' },
+  { to: '/design/content', title: 'Content pages', text: 'Lessons, lectures, tutorials and articles: what each is for, the templates that lay them out, shown with real content.' },
 ]
 
 const conventions = [

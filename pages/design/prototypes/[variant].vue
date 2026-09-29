@@ -31,7 +31,7 @@ const pathway = computed(() => pathways.value?.[selected.value] ?? null)
 
 <template>
   <DesignShell
-    title="Pathway page prototypes"
+    title="Pathway templates"
     description="The three pathway page templates, built from the pathway blocks with real data. Each pathway picks one in its frontmatter template field (matrix is the default)."
   >
     <div class="mb-8 space-y-4">

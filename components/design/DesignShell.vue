@@ -17,7 +17,8 @@ const sections = [
   { label: 'Type', to: '/design/type' },
   { label: 'Components', to: '/design/components' },
   { label: 'Pathway blocks', to: '/design/pathway' },
-  { label: 'Prototypes', to: '/design/prototypes/a' },
+  { label: 'Pathway templates', to: '/design/prototypes/a' },
+  { label: 'Content pages', to: '/design/content' },
 ]
 
 const isActive = (to: string) =>

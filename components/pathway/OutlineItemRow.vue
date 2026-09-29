@@ -1,6 +1,6 @@
 <script setup lang="ts">
-/** One item in a pathway module: what it is, where it goes, and its status. */
-import { BookOpen, CircleAlert, Clock, Dumbbell, FileText, FolderKanban, Lightbulb, Presentation } from 'lucide-vue-next'
+/** One item in a pathway module or lesson: what it is, where it goes, and its status. */
+import { BookOpen, CircleAlert, Clock, Dumbbell, FileText, FolderKanban, Headphones, Lightbulb, PenLine, Presentation } from 'lucide-vue-next'
 import type { ResolvedOutlineItem } from '~/composables/useOutlineResolver'
 
 const props = withDefaults(defineProps<{ item: ResolvedOutlineItem, showLevel?: boolean }>(), { showLevel: true })
@@ -12,8 +12,12 @@ const icons: Record<string, any> = {
   exercises: Dumbbell,
   projects: FolderKanban,
   articles: FileText,
+  reading: PenLine,
+  listening: Headphones,
 }
-const icon = computed(() => (props.item.missing ? CircleAlert : icons[props.item.collection ?? ''] ?? FileText))
+const icon = computed(() =>
+  props.item.missing ? CircleAlert : icons[props.item.format ?? props.item.collection ?? ''] ?? FileText,
+)
 </script>
 
 <template>

@@ -21,11 +21,23 @@ import {
 export const LEVELS = ['Beginner', 'Intermediate', 'Advanced'] as const
 export type Level = (typeof LEVELS)[number]
 
+/** What an article is for, from its tags: a reading response or a listening (podcast) page. */
+export type ArticleFormat = 'reading' | 'listening'
+
+export function articleFormat(tags: unknown): ArticleFormat | undefined {
+  const list = Array.isArray(tags) ? tags.map(t => String(t).toLowerCase()) : []
+  return list.includes('reading') ? 'reading' : list.includes('listening') ? 'listening' : undefined
+}
+
+const FORMAT_LABELS: Record<ArticleFormat, string> = { reading: 'Reading response', listening: 'Listening' }
+
 export interface ResolvedOutlineItem {
   title: string
   /** Title of the nearest ancestor below the module that has children (sub-group). */
   groupTitle?: string
   collection?: ContentCollection
+  /** For articles: a reading response or a listening page */
+  format?: ArticleFormat
   typeLabel?: string
   href?: string
   description?: string
@@ -113,11 +125,15 @@ export async function resolveOutline(outline: unknown): Promise<ResolvedModule[]
     title,
     items: pending.map(({ node, ref, groupTitle, level }) => {
       const entry = ref ? found.get(refPath(ref)) : undefined
+      const format = ref?.collection === 'articles' ? articleFormat(read(entry, 'tags')) : undefined
       return {
-        title: entry?.title ?? node?.title ?? ref?.slug ?? '',
+        // The outline's own label wins: lessons use it for context the
+        // item's title lacks ("Chapter 3. …", "Daily design journal: Report in")
+        title: node?.title || entry?.title || ref?.slug || '',
         groupTitle,
         collection: ref?.collection,
-        typeLabel: ref ? CONTENT_TYPES[ref.collection].label : undefined,
+        format,
+        typeLabel: format ? FORMAT_LABELS[format] : ref ? CONTENT_TYPES[ref.collection].label : undefined,
         href: ref && entry ? refPath(ref) : undefined,
         description: entry?.description || undefined,
         level,
