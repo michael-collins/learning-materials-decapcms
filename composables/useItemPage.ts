@@ -9,11 +9,12 @@
  * page hydrates with what it was rendered with, then fetches the requested
  * version once hydration is done if that's a different one.
  */
+import { routeSlugParts } from '~/lib/utils'
 import { loadItem, type ItemCollection } from './useItemData'
 
 export async function useItemPage(collection: ItemCollection) {
   const route = useRoute()
-  const slug = (Array.isArray(route.params.slug) ? route.params.slug : [route.params.slug]).join('/')
+  const slug = routeSlugParts(route.params.slug).join('/')
   const version = computed(() => (typeof route.query.version === 'string' ? route.query.version : undefined))
   const isEmbed = computed(() => route.query.embed === 'true')
 

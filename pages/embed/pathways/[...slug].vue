@@ -3,6 +3,7 @@
  * Embeddable pathway (e.g. inside Canvas). Same template as the pathway
  * page, without the site chrome; ?version=<x> embeds an archived snapshot.
  */
+import { routeSlugParts } from '~/lib/utils'
 import { buildCourseSchema } from '~/lib/oer-schema-builder'
 import TemplateMatrix from '~/components/pathway/template/Matrix.vue'
 import TemplateSyllabus from '~/components/pathway/template/Syllabus.vue'
@@ -12,7 +13,7 @@ definePageMeta({ layout: 'embed' })
 
 const route = useRoute()
 const origin = useRequestURL().origin
-const slug = (Array.isArray(route.params.slug) ? route.params.slug : [route.params.slug]).join('/')
+const slug = routeSlugParts(route.params.slug).join('/')
 const version = typeof route.query.version === 'string' ? route.query.version : undefined
 
 const { data: pathway } = await useAsyncData(

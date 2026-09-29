@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { routeSlugParts } from '~/lib/utils'
 const route = useRoute()
 
 definePageMeta({
@@ -6,7 +7,7 @@ definePageMeta({
 })
 
 // Get the rubric path
-const slug = Array.isArray(route.params.slug) ? route.params.slug : [route.params.slug]
+const slug = routeSlugParts(route.params.slug)
 const rubricPath = `/rubrics/${slug.join('/')}`
 
 const { data: rubric, pending } = await useAsyncData(

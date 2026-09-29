@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { routeSlugParts } from '~/lib/utils'
 import { buildPracticeSchema } from '~/lib/oer-schema-builder'
 import { resolveContentVersion, getLatestVersionNumber } from '~/composables/useVersionResolver'
 
@@ -9,7 +10,7 @@ definePageMeta({
 })
 
 // Get the exercise path
-const slug = Array.isArray(route.params.slug) ? route.params.slug : [route.params.slug]
+const slug = routeSlugParts(route.params.slug)
 const slugString = slug.join('/')
 const exercisePath = `/exercises/${slugString}`
 

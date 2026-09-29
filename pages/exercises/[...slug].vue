@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { routeSlugParts } from '~/lib/utils'
 import { buildPracticeSchema } from '~/lib/oer-schema-builder'
 import { nextTick } from 'vue'
 
@@ -7,7 +8,7 @@ const router = useRouter()
 
 // Redirect to embed route if embed query parameter is present
 if (route.query.embed === 'true') {
-  const slug = Array.isArray(route.params.slug) ? route.params.slug.join('/') : route.params.slug
+  const slug = routeSlugParts(route.params.slug).join('/')
   const versionParam = route.query.version
   const embedUrl = versionParam && typeof versionParam === 'string' 
     ? `/embed/exercises/${slug}?version=${versionParam}` 
@@ -20,7 +21,7 @@ definePageMeta({
 })
 
 // Get the exercise path
-const slug = Array.isArray(route.params.slug) ? route.params.slug : [route.params.slug]
+const slug = routeSlugParts(route.params.slug)
 const baseSlug = slug.join('/');
 const versionParam = route.query.version;
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { routeSlugParts } from '~/lib/utils'
 import { buildAssessmentSchema } from '~/lib/oer-schema-builder'
 
 const route = useRoute()
@@ -8,7 +9,7 @@ definePageMeta({
 })
 
 // Get the project path
-const slug = Array.isArray(route.params.slug) ? route.params.slug : [route.params.slug]
+const slug = routeSlugParts(route.params.slug)
 const slugString = slug.join('/')
 
 // Use versioned embed composable

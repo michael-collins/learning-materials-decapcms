@@ -1,4 +1,5 @@
 <script setup>
+import { routeSlugParts } from '~/lib/utils'
 import {
   flattenOutline,
   findChapter,
@@ -12,7 +13,7 @@ import { ExternalLink, Download, FileText, FileArchive, FileSpreadsheet, FileIma
 const route = useRoute()
 const bookSlug = route.params.book
 const pathParts = route.params.path
-const chapterPath = Array.isArray(pathParts) ? pathParts.join('/') : pathParts || ''
+const chapterPath = routeSlugParts(pathParts).join('/')
 
 definePageMeta({
   layout: false

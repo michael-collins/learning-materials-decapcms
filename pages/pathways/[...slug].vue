@@ -5,6 +5,7 @@
  * /design/prototypes). ?version=<x> shows an archived snapshot from
  * content/pathways/<slug>/v/<x>.md.
  */
+import { routeSlugParts } from '~/lib/utils'
 import { buildCourseSchema } from '~/lib/oer-schema-builder'
 import TemplateMatrix from '~/components/pathway/template/Matrix.vue'
 import TemplateSyllabus from '~/components/pathway/template/Syllabus.vue'
@@ -14,7 +15,7 @@ definePageMeta({ layout: 'docs' })
 
 const route = useRoute()
 const origin = useRequestURL().origin
-const slug = (Array.isArray(route.params.slug) ? route.params.slug : [route.params.slug]).join('/')
+const slug = routeSlugParts(route.params.slug).join('/')
 const version = computed(() => (typeof route.query.version === 'string' ? route.query.version : undefined))
 
 const { data: pathway } = await useAsyncData(
