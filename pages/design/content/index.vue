@@ -53,6 +53,7 @@ const blocks = [
   ['ItemBody', 'The markdown, or part of it, in the prose styles. size="lg" is the essay reading size.'],
   ['ItemSlidesStage', 'A slide deck at 16:9 with a link to open it on its own.'],
   ['ItemVideoFrame, ItemVideoPlaylist', 'One video, or a series to watch in order with thumbnails and credits.'],
+  ['ItemVideoList', 'The list beside a player (below it when the block is under 48rem wide): numbered thumbnails, titles over two lines, the one playing marked. The markdown video component uses it for YouTube playlists too.'],
   ['ItemEpisode', 'A podcast episode: show, episode, running time and a link to listen.'],
   ['ItemSectionCards', 'An assignment\'s sections as cards: the prompt stands out, guidelines and policy follow.'],
   ['ItemPrerequisites', 'Typed prerequisites, linked.'],
